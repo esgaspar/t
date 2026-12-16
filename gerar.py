@@ -33,9 +33,11 @@ def icone(corpo, tam=20):
 I_PIN = '<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'
 I_DOC = ('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>'
          '<path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>')
-I_BAIXAR = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>'
+I_BAIXAR_PDF = ('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>'
+                '<path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>')
+I_BAIXAR_IMG = ('<path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/>'
+                '<path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/>')
 I_VOLTAR = '<path d="m15 18-6-6 6-6"/>'
-I_SETA = '<path d="m9 18 6-6-6-6"/>'
 I_AMPLIAR = '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>'
 I_FECHAR = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
 
@@ -127,16 +129,17 @@ li+li{border-top:1px solid #eef0f3}
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nome b{color:#9aa1ab;font-weight:500;font-variant-numeric:tabular-nums;min-width:1.4em}
 .nome span{overflow:hidden;text-overflow:ellipsis}
-.bx{flex:none;display:flex;align-items:center;gap:3px;padding:6px 7px;border-radius:8px;color:#1a4fb4;
- font-size:.72rem;font-weight:600}
-.bx:hover{background:#eef3fc}
-.ir{flex:none;color:#c0c5cc}
+.bx{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;
+ color:#4b5563}
+.bx:hover{background:#eef3fc;color:#1a4fb4}
+.bx.maps{color:#1a4fb4}
+.ic{display:flex;gap:2px}
 @media (max-width:420px){
  .w{padding:16px 10px 28px}
  li{gap:8px;padding:8px}
  .mini img{width:72px;height:34px}
- .bx{padding:6px 4px}
- .ir{display:none}
+ .bx{width:34px}
+ .ic{gap:0}
 }
 """
 
@@ -145,11 +148,14 @@ LISTA = (CABECA + '<div class="w"><h1>Territórios</h1><ul>@itens@</ul></div>@zo
 ITEM = ('<li><a class="mini zoom" href="@slug@/mapa.png" title="Mapa @titulo@">'
         '<img src="@slug@/mini.jpg" alt="Ver mapa @titulo@" width="96" height="40" loading="lazy"></a>'
         '<a class="nome" href="@slug@/mapa.html">@rotulo@</a>'
-        '<a class="bx" href="@slug@/mapa.pdf" download="@dl@.pdf" title="Baixar PDF">'
-        + icone(I_BAIXAR, 15) + 'PDF</a>'
-        '<a class="bx" href="@slug@/mapa.png" download="@dl@.png" title="Baixar imagem">'
-        + icone(I_BAIXAR, 15) + 'IMG</a>'
-        '<a class="ir" href="@slug@/mapa.html" aria-label="Abrir @titulo@">' + icone(I_SETA, 18) + '</a></li>')
+        '<div class="ic">'
+        '<a class="bx maps" href="@url@" target="_blank" rel="noopener" title="Abrir no Maps" aria-label="Abrir no Maps">'
+        + icone(I_PIN) + '</a>'
+        '<a class="bx" href="@slug@/mapa.pdf" download="@dl@.pdf" title="Baixar PDF" aria-label="Baixar PDF">'
+        + icone(I_BAIXAR_PDF) + '</a>'
+        '<a class="bx" href="@slug@/mapa.png" download="@dl@.png" title="Baixar imagem" aria-label="Baixar imagem">'
+        + icone(I_BAIXAR_IMG) + '</a>'
+        '</div></li>')
 
 # Recorte da área do mapa no cartão (imagem 1725x2272).
 RECORTE = (122, 206, 1604, 828)
@@ -236,9 +242,9 @@ def gerar():
         botoes, previa = [], ""
         if tem_pdf:
             botoes.append(botao("mapa.pdf", I_DOC, "Ver PDF", ' target="_blank" rel="noopener"'))
-            botoes.append(botao("mapa.pdf", I_BAIXAR, "Baixar PDF", f' download="{dl}.pdf"'))
+            botoes.append(botao("mapa.pdf", I_BAIXAR_PDF, "Baixar PDF", f' download="{dl}.pdf"'))
         if tem_png:
-            botoes.append(botao("mapa.png", I_BAIXAR, "Baixar imagem", f' download="{dl}.png"'))
+            botoes.append(botao("mapa.png", I_BAIXAR_IMG, "Baixar imagem", f' download="{dl}.png"'))
             previa = (f'<a class="previa zoom" href="mapa.png" title="Mapa {e_titulo}">'
                       f'<img src="mapa.png" alt="Mapa do território {e_titulo}">'
                       f'<span>{icone(I_AMPLIAR, 16)}</span></a>')
@@ -251,10 +257,11 @@ def gerar():
         rotulo = (f"<b>{slug}</b>" if slug != "isolado" else "<b></b>") + f"<span>{html.escape(nome)}</span>"
         if tem_pdf and tem_png:
             gerar_mini(pasta)
-            itens.append(preencher(ITEM, slug=slug, rotulo=rotulo, dl=dl, titulo=e_titulo))
+            itens.append(preencher(ITEM, slug=slug, rotulo=rotulo, dl=dl, titulo=e_titulo, url=html.escape(url)))
         else:
             itens.append(f'<li><a class="nome" href="{slug}/mapa.html">{rotulo}</a>'
-                         f'<a class="ir" href="{slug}/mapa.html">{icone(I_SETA, 18)}</a></li>')
+                         f'<div class="ic"><a class="bx maps" href="{html.escape(url)}" target="_blank" '
+                         f'rel="noopener" title="Abrir no Maps" aria-label="Abrir no Maps">{icone(I_PIN)}</a></div></li>')
 
     escrever(os.path.join(base, "index.html"),
              preencher(LISTA, titulo="Territórios", css=CSS_LISTA, itens="".join(itens), zoom=ZOOM))
