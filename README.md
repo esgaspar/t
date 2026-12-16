@@ -4,17 +4,18 @@ Site: https://esgaspar.github.io/t/
 
 ## O que cada endereço faz
 - `https://esgaspar.github.io/t/<número>/` (ex.: `/t/4/`) e `/t/isolado/`: abre direto o mapa no Google My Maps. São os endereços impressos nos QR codes dos cartões S-12-T.
-- `https://esgaspar.github.io/t/`: lista dos territórios. Cada linha tem:
-  - miniatura do mapa: tocar abre o cartão grande na própria página (toque de novo ou "voltar" fecha)
-  - botões para baixar o PDF ou a imagem
-  - o nome, que leva à página do território
+- `https://esgaspar.github.io/t/`: lista dos territórios, pensada para celular:
+  - busca fixa no topo (número ou nome, sem precisar de acento)
+  - miniatura centrada no território: tocar abre o cartão grande (fecha no X ou no "voltar")
+  - botões Maps, PDF (baixar) e Imagem (baixar)
+  - o nome leva à página do território
 - `https://esgaspar.github.io/t/<número>/mapa.html`: página do território, com:
   - Abrir no Google Maps
   - PDF do cartão: ver no navegador ou baixar
   - Imagem do cartão: ver no navegador ou baixar
   - Prévia da imagem na própria página
 
-Arquivos de cada pasta: `index.html` (redirecionamento do QR), `mapa.html`, `mapa.pdf`, `mapa.png` e `mini.jpg` (miniatura, recortada de `mapa.png` pelo `gerar.py`; precisa do Pillow: `pip install pillow`).
+Arquivos de cada pasta: `index.html` (redirecionamento do QR), `mapa.html`, `mapa.pdf`, `mapa.png` e `mini.jpg` (miniatura centrada no contorno vermelho, recortada de `mapa.png` pelo `gerar.py`; precisa do Pillow: `pip install pillow`).
 
 ## Trocar o destino de um território
 1. Edite `destinos.csv` (coluna `mid_do_my_maps` = o código depois de `mid=` no link do mapa).

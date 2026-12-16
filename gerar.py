@@ -42,38 +42,48 @@ I_AMPLIAR = '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><pa
 I_FECHAR = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
 
 CSS = """
-*{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;margin:0;color:#1f2328;background:#f6f7f9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;color:#1f2328;background:#f6f7f9;
+ -webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}
-.w{max-width:720px;margin:0 auto;padding:20px 16px 32px}
+.w{max-width:720px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
 h1{font-size:1.35rem;font-weight:650;margin:0}
 .sub{color:#6b7280;font-size:.9rem;margin:2px 0 0}
 svg{display:block;flex:none}
-#zoom{position:fixed;inset:0;background:rgba(15,17,21,.9);display:none;overflow:auto;z-index:9;padding:56px 8px 16px}
+#zoom{position:fixed;inset:0;background:#0f1115;display:none;overflow:auto;z-index:9;
+ padding:calc(60px + env(safe-area-inset-top)) 8px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 #zoom.on{display:block}
 #zoom img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;background:#fff;border-radius:6px}
-#zoom button{position:fixed;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;
- background:#fff;color:#1f2328;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#zoom .barra{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;
+ padding:calc(8px + env(safe-area-inset-top)) 8px 8px 16px;background:rgba(15,17,21,.92);color:#fff}
+#zoom .barra span{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zoom button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1f2328;
+ cursor:pointer;display:flex;align-items:center;justify-content:center}
 """
 
-ZOOM = ('<div id="zoom" role="dialog" aria-label="Mapa"><button type="button" aria-label="Fechar">'
-        + icone(I_FECHAR) + '</button><img alt=""></div>'
+# Mapa ampliado: fecha só pelo X, pelo "voltar" do celular ou Esc (tocar na imagem não fecha,
+# para não atrapalhar o zoom com os dedos).
+ZOOM = ('<div id="zoom" role="dialog" aria-modal="true" aria-label="Mapa">'
+        '<div class="barra"><span></span><button type="button" aria-label="Fechar">'
+        + icone(I_FECHAR, 22) + '</button></div><img alt=""></div>'
         '<script>'
-        'var z=document.getElementById("zoom"),zi=z.querySelector("img");'
-        'function fechar(){z.classList.remove("on");zi.removeAttribute("src");'
-        'if(location.hash=="#mapa")history.back()}'
+        'var z=document.getElementById("zoom"),zi=z.querySelector("img"),zt=z.querySelector(".barra span");'
+        'function some(){z.classList.remove("on");zi.removeAttribute("src");document.body.style.overflow=""}'
+        'function fechar(){if(location.hash=="#mapa")history.back();else some()}'
         'document.querySelectorAll("a.zoom").forEach(function(a){a.addEventListener("click",function(e){'
-        'e.preventDefault();zi.src=a.getAttribute("href");zi.alt=a.title;z.classList.add("on");z.scrollTop=0;'
+        'e.preventDefault();zi.src=a.getAttribute("href");zi.alt=zt.textContent=a.dataset.nome||"";'
+        'z.classList.add("on");z.scrollTop=0;document.body.style.overflow="hidden";'
         'history.pushState(null,"","#mapa")})});'
-        'z.addEventListener("click",fechar);'
-        'addEventListener("popstate",function(){z.classList.remove("on");zi.removeAttribute("src")});'
+        'z.querySelector("button").addEventListener("click",fechar);'
+        'addEventListener("popstate",some);'
         'addEventListener("keydown",function(e){if(e.key=="Escape"&&z.classList.contains("on"))fechar()});'
         '</script>')
 
 CABECA = """<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f7f9">
 <title>@titulo@</title>
 <style>""" + CSS + "@css@</style>\n</head><body>"
 
@@ -119,46 +129,72 @@ PAGINA = (CABECA + """<div class="w">
 """)
 
 CSS_LISTA = """
-h1{margin-bottom:14px}
+.w{padding-top:0}
+.topo{position:sticky;top:0;z-index:2;background:#f6f7f9;padding:calc(16px + env(safe-area-inset-top)) 0 12px}
+h1{margin-bottom:10px}
+.busca{position:relative}
+.busca svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9aa1ab;pointer-events:none}
+.busca input{width:100%;height:46px;padding:0 12px 0 40px;font:inherit;font-size:16px;color:inherit;
+ background:#fff;border:1px solid #e5e7eb;border-radius:12px;outline:none;-webkit-appearance:none;appearance:none}
+.busca input:focus{border-color:#1a4fb4;box-shadow:0 0 0 3px rgba(26,79,180,.12)}
 ul{list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
-li{display:flex;align-items:center;gap:12px;padding:8px 10px}
+li{display:flex;align-items:flex-start;gap:12px;padding:12px}
 li+li{border-top:1px solid #eef0f3}
-.mini{flex:none;line-height:0}
-.mini img{width:96px;height:40px;object-fit:cover;border-radius:6px;border:1px solid #e5e7eb}
-.nome{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-weight:550;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nome b{color:#9aa1ab;font-weight:500;font-variant-numeric:tabular-nums;min-width:1.4em}
-.nome span{overflow:hidden;text-overflow:ellipsis}
-.bx{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;
- color:#4b5563}
-.bx:hover{background:#eef3fc;color:#1a4fb4}
-.bx.maps{color:#1a4fb4}
-.ic{display:flex;gap:2px}
-@media (max-width:420px){
- .w{padding:16px 10px 28px}
- li{gap:8px;padding:8px}
- .mini img{width:72px;height:34px}
- .bx{width:34px}
- .ic{gap:0}
+li[hidden]{display:none}
+.mini{flex:none;line-height:0;border-radius:8px}
+.mini img{width:104px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;background:#eef0f3}
+.corpo{flex:1;min-width:0}
+.nome{display:flex;gap:8px;align-items:baseline;font-weight:600;line-height:1.3;padding:2px 0 8px}
+.nome b{flex:none;color:#9aa1ab;font-weight:500;font-variant-numeric:tabular-nums;min-width:1.3em}
+.ic{display:flex;gap:6px;flex-wrap:wrap}
+.bx{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 10px;border-radius:9px;
+ background:#f1f3f6;color:#374151;font-size:.8rem;font-weight:600}
+.bx:active{background:#e3e7ec}
+.bx.maps{background:#e8effb;color:#1a4fb4}
+.bx.maps:active{background:#d6e2f7}
+.vazio{display:none;text-align:center;color:#6b7280;padding:28px 0}
+@media (max-width:400px){
+ .w{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ li{gap:10px;padding:10px}
+ .mini img{width:80px;height:58px}
+ .ic{gap:5px}
+ .bx{padding:0 7px;gap:3px;font-size:.78rem}
 }
 """
 
-LISTA = (CABECA + '<div class="w"><h1>Territórios</h1><ul>@itens@</ul></div>@zoom@</body></html>\n')
+I_BUSCA = '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
 
-ITEM = ('<li><a class="mini zoom" href="@slug@/mapa.png" title="Mapa @titulo@">'
-        '<img src="@slug@/mini.jpg" alt="Ver mapa @titulo@" width="96" height="40" loading="lazy"></a>'
-        '<a class="nome" href="@slug@/mapa.html">@rotulo@</a>'
+LISTA = (CABECA + '<div class="w"><div class="topo"><h1>Territórios</h1>'
+         '<label class="busca">' + icone(I_BUSCA, 18) +
+         '<input id="q" type="search" placeholder="Buscar número ou nome" autocomplete="off" '
+         'enterkeyhint="search" aria-label="Buscar território"></label></div>'
+         '<ul id="lista">@itens@</ul><p class="vazio" id="vazio">Nenhum território encontrado.</p></div>'
+         '<script>'
+         'var q=document.getElementById("q"),li=[].slice.call(document.querySelectorAll("#lista li")),'
+         'vz=document.getElementById("vazio");'
+         'function n(s){return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim()}'
+         'q.addEventListener("input",function(){var t=n(q.value),d=/^\\d+$/.test(t),k=0;'
+         'li.forEach(function(e){var ok=!t||(d?e.dataset.n.indexOf(t)==0:e.dataset.b.indexOf(t)>=0);'
+         'e.hidden=!ok;if(ok)k++});vz.style.display=k?"none":"block";'
+         'document.getElementById("lista").style.display=k?"":"none"});'
+         '</script>@zoom@</body></html>\n')
+
+ITEM = ('<li data-n="@slug@" data-b="@busca@">'
+        '<a class="mini zoom" href="@slug@/mapa.png" data-nome="@titulo@" aria-label="Ver mapa @titulo@">'
+        '<img src="@slug@/mini.jpg" alt="" width="104" height="72" loading="lazy"></a>'
+        '<div class="corpo"><a class="nome" href="@slug@/mapa.html">@rotulo@</a>'
         '<div class="ic">'
-        '<a class="bx maps" href="@url@" target="_blank" rel="noopener" title="Abrir no Maps" aria-label="Abrir no Maps">'
-        + icone(I_PIN) + '</a>'
-        '<a class="bx" href="@slug@/mapa.pdf" download="@dl@.pdf" title="Baixar PDF" aria-label="Baixar PDF">'
-        + icone(I_BAIXAR_PDF) + '</a>'
-        '<a class="bx" href="@slug@/mapa.png" download="@dl@.png" title="Baixar imagem" aria-label="Baixar imagem">'
-        + icone(I_BAIXAR_IMG) + '</a>'
-        '</div></li>')
+        '<a class="bx maps" href="@url@" target="_blank" rel="noopener">' + icone(I_PIN, 17) + 'Maps</a>'
+        '<a class="bx" href="@slug@/mapa.pdf" download="@dl@.pdf" aria-label="Baixar PDF">'
+        + icone(I_BAIXAR_PDF, 17) + 'PDF</a>'
+        '<a class="bx" href="@slug@/mapa.png" download="@dl@.png" aria-label="Baixar imagem">'
+        + icone(I_BAIXAR_IMG, 17) + 'Imagem</a>'
+        '</div></div></li>')
 
 # Recorte da área do mapa no cartão (imagem 1725x2272).
 RECORTE = (122, 206, 1604, 828)
+MINI = (312, 216)  # 3x o tamanho exibido (104x72)
+VERSAO_MINI = 4    # aumente para forçar refazer as miniaturas
 
 
 def ler_destinos():
@@ -199,19 +235,43 @@ def nome_arquivo(slug, nome):
 def gerar_mini(pasta):
     """Cria mini.jpg (só o mapa, pequeno) a partir de mapa.png. Precisa do Pillow."""
     png, mini = os.path.join(pasta, "mapa.png"), os.path.join(pasta, "mini.jpg")
-    if os.path.exists(mini) and os.path.getmtime(mini) >= os.path.getmtime(png):
-        return True
     try:
         from PIL import Image
     except ImportError:
         print("aviso: instale o Pillow (pip install pillow) para gerar as miniaturas")
         return os.path.exists(mini)
+    marca = f"mini v{VERSAO_MINI}".encode()
+    if os.path.exists(mini) and os.path.getmtime(mini) >= os.path.getmtime(png):
+        with Image.open(mini) as atual:
+            if atual.info.get("comment") == marca:
+                return True
     im = Image.open(png).convert("RGB")
     sx, sy = im.width / 1725, im.height / 2272
     l, t, r, b = RECORTE
-    im = im.crop((round(l * sx), round(t * sy), round(r * sx), round(b * sy)))
-    im.thumbnail((396, 396))
-    im.save(mini, quality=80, optimize=True)
+    mapa = im.crop((round(l * sx), round(t * sy), round(r * sx), round(b * sy)))
+    W, H = mapa.size
+    # Centraliza no contorno vermelho do território, com folga, na proporção da miniatura.
+    rr, gg, bb = mapa.split()
+    vermelho = Image.eval(rr, lambda v: 255 if v > 170 else 0)
+    vermelho = Image.composite(vermelho, Image.new("L", mapa.size), Image.eval(gg, lambda v: 255 if v < 110 else 0))
+    vermelho = Image.composite(vermelho, Image.new("L", mapa.size), Image.eval(bb, lambda v: 255 if v < 110 else 0))
+    caixa = vermelho.getbbox() or (0, 0, W, H)
+    cx, cy = (caixa[0] + caixa[2]) / 2, (caixa[1] + caixa[3]) / 2
+    prop = MINI[0] / MINI[1]
+    w = max((caixa[2] - caixa[0]) * 1.15, (caixa[3] - caixa[1]) * 1.15 * prop, W * 0.35)
+    w = min(w, W)
+    h = w / prop
+    x0 = min(max(cx - w / 2, 0), W - w)
+    y0 = min(max(cy - h / 2, 0), H - h) if h <= H else (H - h) / 2
+    if h > H:  # território largo: completa em cima e embaixo com a cor de fundo do mapa
+        cor = max(mapa.resize((120, 50)).getcolors(6000))[1]  # cor mais comum do mapa
+        fundo = Image.new("RGB", (round(w), round(h)), cor)
+        fundo.paste(mapa.crop((round(x0), 0, round(x0 + w), H)), (0, round(-y0)))
+        mapa = fundo
+    else:
+        mapa = mapa.crop((round(x0), round(y0), round(x0 + w), round(y0 + h)))
+    mapa = mapa.resize(MINI, Image.LANCZOS)
+    mapa.save(mini, quality=82, optimize=True, comment=marca)
     return True
 
 
@@ -245,7 +305,7 @@ def gerar():
             botoes.append(botao("mapa.pdf", I_BAIXAR_PDF, "Baixar PDF", f' download="{dl}.pdf"'))
         if tem_png:
             botoes.append(botao("mapa.png", I_BAIXAR_IMG, "Baixar imagem", f' download="{dl}.png"'))
-            previa = (f'<a class="previa zoom" href="mapa.png" title="Mapa {e_titulo}">'
+            previa = (f'<a class="previa zoom" href="mapa.png" data-nome="{e_titulo}" aria-label="Ampliar mapa">'
                       f'<img src="mapa.png" alt="Mapa do território {e_titulo}">'
                       f'<span>{icone(I_AMPLIAR, 16)}</span></a>')
         escrever(os.path.join(pasta, "mapa.html"), preencher(
@@ -255,13 +315,16 @@ def gerar():
             zoom=ZOOM if tem_png else ""))
 
         rotulo = (f"<b>{slug}</b>" if slug != "isolado" else "<b></b>") + f"<span>{html.escape(nome)}</span>"
+        busca = unicodedata.normalize("NFKD", f"{slug} {nome}").encode("ascii", "ignore").decode().lower()
         if tem_pdf and tem_png:
             gerar_mini(pasta)
-            itens.append(preencher(ITEM, slug=slug, rotulo=rotulo, dl=dl, titulo=e_titulo, url=html.escape(url)))
+            itens.append(preencher(ITEM, slug=slug, rotulo=rotulo, dl=dl, titulo=e_titulo, url=html.escape(url),
+                                   busca=html.escape(busca)))
         else:
-            itens.append(f'<li><a class="nome" href="{slug}/mapa.html">{rotulo}</a>'
+            itens.append(f'<li data-n="{slug}" data-b="{html.escape(busca)}"><div class="corpo">'
+                         f'<a class="nome" href="{slug}/mapa.html">{rotulo}</a>'
                          f'<div class="ic"><a class="bx maps" href="{html.escape(url)}" target="_blank" '
-                         f'rel="noopener" title="Abrir no Maps" aria-label="Abrir no Maps">{icone(I_PIN)}</a></div></li>')
+                         f'rel="noopener">{icone(I_PIN, 17)}Maps</a></div></div></li>')
 
     escrever(os.path.join(base, "index.html"),
              preencher(LISTA, titulo="Territórios", css=CSS_LISTA, itens="".join(itens), zoom=ZOOM))
