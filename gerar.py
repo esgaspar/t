@@ -7,15 +7,22 @@ Uso:
       <território>/mapa.html (página com Maps, PDF e imagem), <território>/mini.jpg
       (miniatura) e a lista index.html.
 
-  python gerar.py importar <pasta_dos_pdfs> <pasta_das_imagens>
+  python gerar.py importar <pasta_dos_pdfs> <pasta_das_imagens> [pdf_com_todos]
       Copia Territorio_NN_*.pdf/.png (e Territorio_Isolado.*) para
-      <território>/mapa.pdf e <território>/mapa.png, e depois gera as páginas.
+      <território>/mapa.pdf e <território>/mapa.png (e o PDF com todos para todos.pdf),
+      e depois gera as páginas.
 
 Depois: git add . && git commit -m "atualiza" && git push
 """
 import csv, glob, html, os, re, shutil, sys, unicodedata
 
 base = os.path.dirname(os.path.abspath(__file__))
+
+# Mapa com todos os territórios (código depois de "mid=" no link do My Maps).
+MAPA_GERAL_MID = "12X7I7bTLB3yP6oun1oHEYMmM9xlSnLE"
+# PDF com todos os cartões, na raiz do site.
+PDF_GERAL = "todos.pdf"
+PDF_GERAL_DOWNLOAD = "Cartoes_Territorio_S-12-T_todos.pdf"
 
 
 def preencher(tpl, **campos):
@@ -131,7 +138,12 @@ PAGINA = (CABECA + """<div class="w">
 CSS_LISTA = """
 .w{padding-top:0}
 .topo{position:sticky;top:0;z-index:2;background:#f6f7f9;padding:calc(16px + env(safe-area-inset-top)) 0 12px}
-h1{margin-bottom:10px}
+.cab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.cab h1{flex:1;min-width:0}
+.geral{display:flex;gap:6px}
+.geral .bx{background:#fff;border:1px solid #e5e7eb}
+.geral .bx.maps{background:#1a4fb4;border-color:#1a4fb4;color:#fff}
+.geral .bx.so{width:36px;padding:0;justify-content:center}
 .busca{position:relative}
 .busca svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9aa1ab;pointer-events:none}
 .busca input{width:100%;height:46px;padding:0 12px 0 40px;font:inherit;font-size:16px;color:inherit;
@@ -164,7 +176,7 @@ li[hidden]{display:none}
 
 I_BUSCA = '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
 
-LISTA = (CABECA + '<div class="w"><div class="topo"><h1>Territórios</h1>'
+LISTA = (CABECA + '<div class="w"><div class="topo"><div class="cab"><h1>Territórios</h1>@geral@</div>'
          '<label class="busca">' + icone(I_BUSCA, 18) +
          '<input id="q" type="search" placeholder="Buscar número ou nome" autocomplete="off" '
          'enterkeyhint="search" aria-label="Buscar território"></label></div>'
@@ -326,14 +338,27 @@ def gerar():
                          f'<div class="ic"><a class="bx maps" href="{html.escape(url)}" target="_blank" '
                          f'rel="noopener">{icone(I_PIN, 17)}Maps</a></div></div></li>')
 
+    url_geral = html.escape("https://www.google.com/maps/d/viewer?mid=" + MAPA_GERAL_MID)
+    geral = (f'<nav class="geral" aria-label="Todos os territórios">'
+             f'<a class="bx maps" href="{url_geral}" target="_blank" rel="noopener" '
+             f'aria-label="Mapa com todos os territórios">{icone(I_PIN, 17)}Maps</a>')
+    if os.path.exists(os.path.join(base, PDF_GERAL)):
+        geral += (f'<a class="bx" href="{PDF_GERAL}" target="_blank" rel="noopener" '
+                  f'aria-label="Ver PDF com todos os territórios">{icone(I_DOC, 17)}Ver PDF</a>'
+                  f'<a class="bx so" href="{PDF_GERAL}" download="{PDF_GERAL_DOWNLOAD}" '
+                  f'aria-label="Baixar PDF com todos os territórios">{icone(I_BAIXAR_PDF, 17)}</a>')
+    geral += '</nav>'
     escrever(os.path.join(base, "index.html"),
-             preencher(LISTA, titulo="Territórios", css=CSS_LISTA, itens="".join(itens), zoom=ZOOM))
+             preencher(LISTA, titulo="Territórios", css=CSS_LISTA, itens="".join(itens), zoom=ZOOM, geral=geral))
     print(len(itens), "territórios gerados")
 
 
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "importar":
-        if len(sys.argv) != 4:
-            sys.exit("uso: python gerar.py importar <pasta_dos_pdfs> <pasta_das_imagens>")
+        if len(sys.argv) not in (4, 5):
+            sys.exit("uso: python gerar.py importar <pasta_dos_pdfs> <pasta_das_imagens> [pdf_com_todos]")
         importar(sys.argv[2], sys.argv[3])
+        if len(sys.argv) == 5:
+            shutil.copyfile(sys.argv[4], os.path.join(base, PDF_GERAL))
+            print("PDF com todos importado")
     gerar()
