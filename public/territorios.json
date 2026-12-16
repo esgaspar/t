@@ -1,0 +1,165 @@
+{
+  "titulo": "Territórios",
+  "mapaGeral": {
+    "maps": "https://www.google.com/maps/d/viewer?mid=12X7I7bTLB3yP6oun1oHEYMmM9xlSnLE",
+    "pdf": "mapas/todos.pdf",
+    "nomeDoArquivo": "Cartoes_Territorio_S-12-T_todos"
+  },
+  "territorios": [
+    {
+      "id": "1",
+      "nome": "Vila do posto Shell",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1qwtx6ReVpR6BbHi8c3tcftOj0W7k3Z0"
+    },
+    {
+      "id": "2",
+      "nome": "São Mateus",
+      "maps": "https://www.google.com/maps/d/viewer?mid=10fyl46l2eIp6yfiU_Ew3S4Bzc0A4G4c"
+    },
+    {
+      "id": "3",
+      "nome": "São Lucas 1",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1Hq-xEl55kY9yt8-HF0SsbMCH0y6wyxU"
+    },
+    {
+      "id": "4",
+      "nome": "São Lucas 2",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1SC7qn7L7dkrJmxBfF7RJuU7YJy4GUaQ"
+    },
+    {
+      "id": "5",
+      "nome": "São Marcos 1",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1Lc_lapWLscRTnJg7YmNA2pQekVH0PFo"
+    },
+    {
+      "id": "6",
+      "nome": "São Marcos 2",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1Ye1f10FzKE9zmk2usZ_Iq99uvNJkiYQ"
+    },
+    {
+      "id": "7",
+      "nome": "São Marcos 3",
+      "maps": "https://www.google.com/maps/d/viewer?mid=16lZs7qHB_6TzTncOwr2xTG_iMa1-t9o"
+    },
+    {
+      "id": "8",
+      "nome": "São Marcos 4",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1BLKFi-vfIQYHbSw1JZqR-4de4pXTnGo"
+    },
+    {
+      "id": "9",
+      "nome": "Nova Esperança",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1lYvDY8E2vYNGr8DvzZWU_Ay17vPW9vk"
+    },
+    {
+      "id": "10",
+      "nome": "Mirador",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1wOcXSxxNmo6ZWuI0hFTFVz8YqtDut4o"
+    },
+    {
+      "id": "11",
+      "nome": "Recanto do Universo 1",
+      "maps": "https://www.google.com/maps/d/viewer?mid=17o-eyBGgf3nZgxVQAd6FH3lDWn-_E7w"
+    },
+    {
+      "id": "12",
+      "nome": "Recanto do Universo 2",
+      "maps": "https://www.google.com/maps/d/viewer?mid=173g_ZzTvu73ju2Cdz9446CB1RZIdzDo"
+    },
+    {
+      "id": "13",
+      "nome": "Recanto do Universo 3",
+      "maps": "https://www.google.com/maps/d/viewer?mid=11BogffCavG1Hobs5t5xHwg8yBRHt1Z0"
+    },
+    {
+      "id": "14",
+      "nome": "Recanto do Universo 4",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1VT8XiWsnoBnMUYK1HRtJjcc3IxNZtlc"
+    },
+    {
+      "id": "15",
+      "nome": "Mirian",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1r_wjZKxULxdFn1T5MQcgPixtSeBNwHM"
+    },
+    {
+      "id": "16",
+      "nome": "Nova Conquista",
+      "maps": "https://www.google.com/maps/d/viewer?mid=11oOiPaj0jderhCtXUEKMO3XFaydiAi4"
+    },
+    {
+      "id": "17",
+      "nome": "Capela",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1KZw8yVorQqFDfY_DbUTxusE-WGuukdc"
+    },
+    {
+      "id": "18",
+      "nome": "Figueira",
+      "maps": "https://www.google.com/maps/d/viewer?mid=12wxfWI-n2INnBPxPtFetVx2rzokOKls"
+    },
+    {
+      "id": "19",
+      "nome": "Portão Vermelho 1",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1aKF7yHWKnlmJuUOpNBkxZ-F0mSRcNDQ"
+    },
+    {
+      "id": "20",
+      "nome": "Portão Vermelho 2",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1gwjBWOtHL7m1xaZeRylSprDZsVUFiKI"
+    },
+    {
+      "id": "21",
+      "nome": "Portão Vermelho 3",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1i1qDyLlNLYWZX2d-nBbKzs-Z0ODgamw"
+    },
+    {
+      "id": "22",
+      "nome": "Portão Vermelho 4",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1DrBQwZoFhQnzu36zGQr12HXxNwUTRtY"
+    },
+    {
+      "id": "23",
+      "nome": "Portão Vermelho 5",
+      "maps": "https://www.google.com/maps/d/viewer?mid=14HCSDxwjjbiD4obtKkGUshgotY-8b4c"
+    },
+    {
+      "id": "24",
+      "nome": "Jd. Vargem Grande 1",
+      "maps": "https://www.google.com/maps/d/viewer?mid=18GO7AFH4301U-zy3nAyNlE7aoubfRZI"
+    },
+    {
+      "id": "25",
+      "nome": "Jd. Vargem Grande 2",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1zibrwxAHq1idrRby1jdBYWaRm8Ernb8"
+    },
+    {
+      "id": "26",
+      "nome": "Portão Vermelho - Padaria 1",
+      "maps": "https://www.google.com/maps/d/viewer?mid=117zAm1dnGSn1thD-JO_RTjrw04wXNzQ"
+    },
+    {
+      "id": "27",
+      "nome": "Portão Vermelho - Padaria 2",
+      "maps": "https://www.google.com/maps/d/viewer?mid=17RZ6ZamSKUWIsFFn3BbOJxZIBzwil6g"
+    },
+    {
+      "id": "28",
+      "nome": "Portão Vermelho - Padaria 3",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1A89H9R6ymICAo0lpfxERiE5i_LixQJI"
+    },
+    {
+      "id": "29",
+      "nome": "Planalto",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1Fg4XOc67fJqcFCYOSAOThBLfA_wuq5M"
+    },
+    {
+      "id": "30",
+      "nome": "Maracanduva",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1vS0bTJ-DyGMBhAtsAlr5pyYXI5v3ARk"
+    },
+    {
+      "id": "isolado",
+      "nome": "Isolado",
+      "maps": "https://www.google.com/maps/d/viewer?mid=1O77MU62zZHCASU2dqmFJwn_6dhnmP_Q"
+    }
+  ]
+}

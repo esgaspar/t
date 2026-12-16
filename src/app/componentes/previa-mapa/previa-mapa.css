@@ -1,0 +1,28 @@
+.previa {
+  position: relative;
+  display: block;
+  line-height: 0;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+}
+
+.ampliar {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .95);
+  color: var(--azul);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}

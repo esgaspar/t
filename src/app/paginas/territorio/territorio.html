@@ -1,0 +1,29 @@
+<app-cabecalho>
+  <a class="voltar" routerLink="/">
+    <app-icone nome="voltar" />
+    {{ config.titulo() }}
+  </a>
+</app-cabecalho>
+
+<main class="conteudo">
+  @if (territorio(); as t) {
+    <h1>{{ t.nome }}</h1>
+    <p class="sub">{{ t.numero ? 'Território ' + t.numero : 'Sem número' }}</p>
+
+    <nav class="acoes">
+      <a app-botao formato="bloco" variante="primario" icone="pin" [href]="t.urlMaps" target="_blank" rel="noopener">Maps</a>
+      <a app-botao formato="bloco" variante="contorno" icone="documento" [href]="t.pdf" target="_blank" rel="noopener">Ver PDF</a>
+      <a app-botao formato="bloco" variante="contorno" icone="baixar-pdf" [href]="t.pdf" [attr.download]="t.nomeDoArquivo + '.pdf'">Baixar PDF</a>
+      <a app-botao formato="bloco" variante="contorno" icone="baixar-imagem" [href]="t.imagem" [attr.download]="t.nomeDoArquivo + '.png'">Baixar imagem</a>
+    </nav>
+
+    <app-previa-mapa [territorio]="t" />
+  } @else if (config.carregando()) {
+    <app-mensagem>Carregando…</app-mensagem>
+  } @else {
+    <app-mensagem>
+      Território não encontrado.<br />
+      <a class="link" routerLink="/">Ver lista de territórios</a>
+    </app-mensagem>
+  }
+</main>

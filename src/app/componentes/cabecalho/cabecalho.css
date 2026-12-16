@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  background: var(--branco);
+  border-bottom: 1px solid var(--borda);
+}
+
+:host(.fixo) {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.faixa {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) var(--margem) 12px;
+}

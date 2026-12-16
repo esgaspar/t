@@ -1,0 +1,6 @@
+<a class="previa" [href]="territorio().imagem" (click)="ampliar($event)" aria-label="Ampliar mapa">
+  <img [src]="territorio().imagem" [alt]="'Mapa do território ' + territorio().titulo" />
+  <span class="ampliar">
+    <app-icone nome="ampliar" [tamanho]="17" />
+  </span>
+</a>

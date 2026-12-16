@@ -1,0 +1,47 @@
+/* ---------- Topo: título e botões do mapa geral ---------- */
+
+.topo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  flex: 1 0 auto; /* se não couber, os botões descem em vez de sobrepor o título */
+  white-space: nowrap;
+}
+
+.geral {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- Lista ---------- */
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--divisor);
+}
+
+/* ---------- Celular estreito ---------- */
+
+@media (max-width: 400px) {
+  h1 {
+    font-size: 1.2rem;
+  }
+
+  .geral {
+    gap: 5px;
+  }
+}

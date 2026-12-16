@@ -1,0 +1,59 @@
+# Gera e publica o site no GitHub Pages a cada alteração na branch main.
+# Também pode ser rodado à mão em Actions > Publicar site > Run workflow.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Python (miniaturas)
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Gerar miniaturas
+        run: |
+          pip install pillow
+          python scripts/miniaturas.py
+
+      - name: Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build (Angular + páginas dos QR codes)
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/territorios/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

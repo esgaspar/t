@@ -1,0 +1,11 @@
+@if (zoom.aberto(); as mapa) {
+  <div class="tela" role="dialog" aria-modal="true" [attr.aria-label]="mapa.titulo">
+    <div class="barra">
+      <span class="titulo">{{ mapa.titulo }}</span>
+      <button class="fechar" type="button" aria-label="Fechar" (click)="zoom.fechar()">
+        <app-icone nome="fechar" [tamanho]="22" />
+      </button>
+    </div>
+    <img [src]="mapa.imagem" [alt]="mapa.titulo" />
+  </div>
+}

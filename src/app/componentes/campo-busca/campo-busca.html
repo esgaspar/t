@@ -1,0 +1,12 @@
+<label class="campo">
+  <app-icone class="lupa" nome="busca" [tamanho]="17" />
+  <input
+    type="search"
+    autocomplete="off"
+    enterkeyhint="search"
+    [placeholder]="placeholder()"
+    [attr.aria-label]="placeholder()"
+    [value]="texto()"
+    (input)="texto.set($any($event.target).value)"
+  />
+</label>

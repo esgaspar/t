@@ -1,0 +1,6 @@
+.mensagem {
+  margin: 0;
+  padding: 28px 0;
+  text-align: center;
+  color: var(--texto-2);
+}

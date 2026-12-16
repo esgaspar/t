@@ -1,0 +1,20 @@
+@let t = territorio();
+
+<a class="mini" [href]="t.imagem" (click)="ampliar($event)" [attr.aria-label]="'Ver mapa ' + t.titulo">
+  <img [src]="t.miniatura" alt="" width="104" height="72" loading="lazy" />
+</a>
+
+<div class="corpo">
+  <a class="nome" [routerLink]="['/', t.id, 'mapa']">
+    <b>{{ t.numero }}</b>
+    <span>{{ t.nome }}</span>
+  </a>
+
+  <div class="acoes">
+    <a app-botao variante="maps" icone="pin" [href]="t.urlMaps" target="_blank" rel="noopener">Maps</a>
+    <a app-botao icone="baixar-pdf" [href]="t.pdf" [attr.download]="t.nomeDoArquivo + '.pdf'" aria-label="Baixar PDF">PDF</a>
+    <a app-botao icone="baixar-imagem" [href]="t.imagem" [attr.download]="t.nomeDoArquivo + '.png'" aria-label="Baixar imagem">Imagem</a>
+  </div>
+</div>
+
+<app-icone class="seta" nome="seta" [tamanho]="18" />

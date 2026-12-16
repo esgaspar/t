@@ -1,0 +1,82 @@
+/* ---------- Formato "linha" (padrão): pequeno, ícone ao lado ---------- */
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  background: var(--fundo);
+  color: var(--azul);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:host(.so-icone) {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* ---------- Formato "bloco": grande, ícone em cima ---------- */
+
+:host([data-formato="bloco"]) {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  height: auto;
+  padding: 12px 4px;
+  font-size: .78rem;
+  text-align: center;
+}
+
+/* ---------- Variantes de cor ---------- */
+
+:host([data-variante="suave"]:active) {
+  background: var(--fundo-ativo);
+}
+
+:host([data-variante="maps"]) {
+  background: var(--azul-claro);
+}
+
+:host([data-variante="maps"]:active) {
+  background: var(--azul-claro-ativo);
+}
+
+:host([data-variante="contorno"]) {
+  background: var(--branco);
+  border-color: var(--borda);
+}
+
+:host([data-variante="contorno"]:hover) {
+  border-color: var(--azul-borda);
+}
+
+:host([data-variante="contorno"]:active) {
+  background: var(--azul-claro);
+}
+
+:host([data-variante="primario"]) {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--branco);
+}
+
+/* ---------- Celular estreito ---------- */
+
+@media (max-width: 400px) {
+  :host([data-formato="linha"]) {
+    gap: 3px;
+    padding: 0 6px;
+    font-size: .78rem;
+  }
+
+  :host([data-formato="linha"].so-icone) {
+    padding: 0;
+  }
+}
