@@ -1,10 +1,16 @@
 # Territórios – links curtos
 
-Cada território tem um endereço curto que redireciona para o mapa no Google My Maps:
+Site: https://esgaspar.github.io/t/
 
-`https://esgaspar.github.io/t/<número>/` (ex.: `https://esgaspar.github.io/t/4/`) e `https://esgaspar.github.io/t/isolado/`.
+## O que cada endereço faz
+- `https://esgaspar.github.io/t/<número>/` (ex.: `/t/4/`) e `/t/isolado/`: abre direto o mapa no Google My Maps. São os endereços impressos nos QR codes dos cartões S-12-T.
+- `https://esgaspar.github.io/t/`: lista dos territórios. Cada um leva a `/t/<número>/mapa.html`, com:
+  - Abrir no Google Maps
+  - PDF do cartão: ver no navegador ou baixar
+  - Imagem do cartão: ver no navegador ou baixar
+  - Prévia da imagem na própria página
 
-Esses são os endereços impressos nos QR codes dos cartões S-12-T.
+Arquivos de cada pasta: `index.html` (redirecionamento do QR), `mapa.html`, `mapa.pdf`, `mapa.png`.
 
 ## Trocar o destino de um território
 1. Edite `destinos.csv` (coluna `mid_do_my_maps` = o código depois de `mid=` no link do mapa).
@@ -12,3 +18,11 @@ Esses são os endereços impressos nos QR codes dos cartões S-12-T.
 3. `git add . && git commit -m "atualiza destinos" && git push`.
 
 Os cartões impressos continuam funcionando, porque o endereço curto não muda.
+
+## Atualizar os PDFs e imagens
+Os arquivos precisam se chamar `Territorio_NN_<nome>.pdf` / `.png` (ou `Territorio_Isolado.*`).
+
+```
+python gerar.py importar <pasta_dos_pdfs> <pasta_das_imagens>
+git add . && git commit -m "atualiza mapas" && git push
+```
