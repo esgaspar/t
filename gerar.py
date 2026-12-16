@@ -45,6 +45,7 @@ I_BAIXAR_PDF = ('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-
 I_BAIXAR_IMG = ('<path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/>'
                 '<path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/>')
 I_VOLTAR = '<path d="m15 18-6-6 6-6"/>'
+I_SETA = '<path d="m9 18 6-6-6-6"/>'
 I_AMPLIAR = '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/>'
 I_FECHAR = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
 
@@ -150,7 +151,11 @@ CSS_LISTA = """
  background:#fff;border:1px solid #e5e7eb;border-radius:12px;outline:none;-webkit-appearance:none;appearance:none}
 .busca input:focus{border-color:#1a4fb4;box-shadow:0 0 0 3px rgba(26,79,180,.12)}
 ul{list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
-li{display:flex;align-items:flex-start;gap:12px;padding:12px}
+li{position:relative;display:flex;align-items:flex-start;gap:12px;padding:12px 40px 12px 12px;cursor:pointer}
+li:active{background:#f8f9fb}
+.nome::after{content:"";position:absolute;inset:0}
+.mini,.ic a{position:relative;z-index:1}
+.seta{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#c0c5cc;pointer-events:none}
 li+li{border-top:1px solid #eef0f3}
 li[hidden]{display:none}
 .mini{flex:none;line-height:0;border-radius:8px}
@@ -168,6 +173,7 @@ li[hidden]{display:none}
 @media (max-width:400px){
  .w{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
  li{gap:10px;padding:10px}
+ .seta{display:none}
  .mini img{width:80px;height:58px}
  .ic{gap:5px}
  .bx{padding:0 7px;gap:3px;font-size:.78rem}
@@ -201,7 +207,7 @@ ITEM = ('<li data-n="@slug@" data-b="@busca@">'
         + icone(I_BAIXAR_PDF, 17) + 'PDF</a>'
         '<a class="bx" href="@slug@/mapa.png" download="@dl@.png" aria-label="Baixar imagem">'
         + icone(I_BAIXAR_IMG, 17) + 'Imagem</a>'
-        '</div></div></li>')
+        '</div></div>' + icone(I_SETA, 18).replace('<svg ', '<svg class="seta" ') + '</li>')
 
 # Recorte da área do mapa no cartão (imagem 1725x2272).
 RECORTE = (122, 206, 1604, 828)
