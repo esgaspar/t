@@ -1,0 +1,27 @@
+<header class="topo topo-fixo">
+  <div class="in">
+    <div class="topo-linha">
+      <h1>Territórios</h1>
+      <nav class="grupo-bt" aria-label="Todos os territórios">
+        <a class="bt bt-primario" href="{{url_geral}}" target="_blank" rel="noopener" aria-label="Mapa com todos os territórios">{{icone:pin:i-sm}}Maps</a>
+{{#pdf_geral}}
+        <a class="bt bt-contorno" href="{{pdf_geral}}" target="_blank" rel="noopener" aria-label="Ver PDF com todos os territórios">{{icone:documento:i-sm}}Ver PDF</a>
+        <a class="bt bt-contorno bt-icone" href="{{pdf_geral}}" download="{{pdf_geral_download}}" aria-label="Baixar PDF com todos os territórios">{{icone:baixar-pdf:i-sm}}</a>
+{{/pdf_geral}}
+      </nav>
+    </div>
+    <label class="busca">
+      {{icone:busca:i-sm}}
+      <input id="busca" type="search" placeholder="Buscar número ou nome" autocomplete="off" enterkeyhint="search" aria-label="Buscar território">
+    </label>
+  </div>
+</header>
+
+<main class="in conteudo">
+  <ul class="lista" id="lista">
+    {{itens}}
+  </ul>
+  <p class="vazio" id="vazio">Nenhum território encontrado.</p>
+</main>
+
+{{zoom}}

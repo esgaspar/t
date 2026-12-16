@@ -1,0 +1,5 @@
+# Texto sempre com fim de linha LF; binários não são alterados
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary

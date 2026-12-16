@@ -1,0 +1,32 @@
+<header class="topo topo-simples">
+  <div class="in">
+    <a class="voltar" href="../">{{icone:voltar}}Territórios</a>
+  </div>
+</header>
+
+<main class="in conteudo">
+  <h1>{{nome}}</h1>
+  <p class="sub">{{numero}}</p>
+
+  <nav class="acoes">
+    <a class="primario" href="{{url_maps}}" target="_blank" rel="noopener">{{icone:pin}}Maps</a>
+{{#tem_pdf}}
+    <a href="mapa.pdf" target="_blank" rel="noopener">{{icone:documento}}Ver PDF</a>
+    <a href="mapa.pdf" download="{{arquivo}}.pdf">{{icone:baixar-pdf}}Baixar PDF</a>
+{{/tem_pdf}}
+{{#tem_png}}
+    <a href="mapa.png" download="{{arquivo}}.png">{{icone:baixar-imagem}}Baixar imagem</a>
+{{/tem_png}}
+  </nav>
+{{#tem_png}}
+
+  <a class="previa zoom" href="mapa.png" data-nome="{{titulo}}" aria-label="Ampliar mapa">
+    <img src="mapa.png" alt="Mapa do território {{titulo}}">
+    <span class="previa-ampliar">{{icone:ampliar:i-sm}}</span>
+  </a>
+{{/tem_png}}
+</main>
+{{#tem_png}}
+
+{{zoom}}
+{{/tem_png}}

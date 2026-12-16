@@ -1,68 +1,482 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#f6f7f9">
-<title>Territórios</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,-apple-system,sans-serif;margin:0;color:#1f2328;background:#f6f7f9;
- -webkit-text-size-adjust:100%}
-a{color:inherit;text-decoration:none}
-.w{max-width:720px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
-h1{font-size:1.35rem;font-weight:650;margin:0}
-.sub{color:#6b7280;font-size:.9rem;margin:2px 0 0}
-svg{display:block;flex:none}
-#zoom{position:fixed;inset:0;background:#0f1115;display:none;overflow:auto;z-index:9;
- padding:calc(60px + env(safe-area-inset-top)) 8px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
-#zoom.on{display:block}
-#zoom img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;background:#fff;border-radius:6px}
-#zoom .barra{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;
- padding:calc(8px + env(safe-area-inset-top)) 8px 8px 16px;background:rgba(15,17,21,.92);color:#fff}
-#zoom .barra span{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#zoom button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#1f2328;
- cursor:pointer;display:flex;align-items:center;justify-content:center}
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <title>Territórios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/estilo.css?v=19db23e2">
+</head>
+<body>
+  <header class="topo topo-fixo">
+    <div class="in">
+      <div class="topo-linha">
+        <h1>Territórios</h1>
+        <nav class="grupo-bt" aria-label="Todos os territórios">
+          <a class="bt bt-primario" href="https://www.google.com/maps/d/viewer?mid=12X7I7bTLB3yP6oun1oHEYMmM9xlSnLE" target="_blank" rel="noopener" aria-label="Mapa com todos os territórios"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+          <a class="bt bt-contorno" href="todos.pdf" target="_blank" rel="noopener" aria-label="Ver PDF com todos os territórios"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#documento"/></svg>Ver PDF</a>
+          <a class="bt bt-contorno bt-icone" href="todos.pdf" download="Cartoes_Territorio_S-12-T_todos.pdf" aria-label="Baixar PDF com todos os territórios"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg></a>
+        </nav>
+      </div>
+      <label class="busca">
+        <svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#busca"/></svg>
+        <input id="busca" type="search" placeholder="Buscar número ou nome" autocomplete="off" enterkeyhint="search" aria-label="Buscar território">
+      </label>
+    </div>
+  </header>
 
-.w{padding-top:0}
-.topo{position:sticky;top:0;z-index:2;background:#f6f7f9;padding:calc(16px + env(safe-area-inset-top)) 0 12px}
-.cab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.cab h1{flex:1;min-width:0}
-.geral{display:flex;gap:6px}
-.geral .bx{background:#fff;border:1px solid #e5e7eb}
-.geral .bx.maps{background:#1a4fb4;border-color:#1a4fb4;color:#fff}
-.geral .bx.so{width:36px;padding:0;justify-content:center}
-.busca{position:relative}
-.busca svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9aa1ab;pointer-events:none}
-.busca input{width:100%;height:46px;padding:0 12px 0 40px;font:inherit;font-size:16px;color:inherit;
- background:#fff;border:1px solid #e5e7eb;border-radius:12px;outline:none;-webkit-appearance:none;appearance:none}
-.busca input:focus{border-color:#1a4fb4;box-shadow:0 0 0 3px rgba(26,79,180,.12)}
-ul{list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden}
-li{position:relative;display:flex;align-items:flex-start;gap:12px;padding:12px 40px 12px 12px;cursor:pointer}
-li:active{background:#f8f9fb}
-.nome::after{content:"";position:absolute;inset:0}
-.mini,.ic a{position:relative;z-index:1}
-.seta{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#c0c5cc;pointer-events:none}
-li+li{border-top:1px solid #eef0f3}
-li[hidden]{display:none}
-.mini{flex:none;line-height:0;border-radius:8px}
-.mini img{width:104px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;background:#eef0f3}
-.corpo{flex:1;min-width:0}
-.nome{display:flex;gap:8px;align-items:baseline;font-weight:600;line-height:1.3;padding:2px 0 8px}
-.nome b{flex:none;color:#9aa1ab;font-weight:500;font-variant-numeric:tabular-nums;min-width:1.3em}
-.ic{display:flex;gap:6px;flex-wrap:wrap}
-.bx{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 10px;border-radius:9px;
- background:#f1f3f6;color:#374151;font-size:.8rem;font-weight:600}
-.bx:active{background:#e3e7ec}
-.bx.maps{background:#e8effb;color:#1a4fb4}
-.bx.maps:active{background:#d6e2f7}
-.vazio{display:none;text-align:center;color:#6b7280;padding:28px 0}
-@media (max-width:400px){
- .w{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
- li{gap:10px;padding:10px}
- .seta{display:none}
- .mini img{width:80px;height:58px}
- .ic{gap:5px}
- .bx{padding:0 7px;gap:3px;font-size:.78rem}
-}
-</style>
-</head><body><div class="w"><div class="topo"><div class="cab"><h1>Territórios</h1><nav class="geral" aria-label="Todos os territórios"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=12X7I7bTLB3yP6oun1oHEYMmM9xlSnLE" target="_blank" rel="noopener" aria-label="Mapa com todos os territórios"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="todos.pdf" target="_blank" rel="noopener" aria-label="Ver PDF com todos os territórios"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>Ver PDF</a><a class="bx so" href="todos.pdf" download="Cartoes_Territorio_S-12-T_todos.pdf" aria-label="Baixar PDF com todos os territórios"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></a></nav></div><label class="busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="Buscar número ou nome" autocomplete="off" enterkeyhint="search" aria-label="Buscar território"></label></div><ul id="lista"><li data-n="1" data-b="1 vila do posto shell"><a class="mini zoom" href="1/mapa.png" data-nome="1 - Vila do posto Shell" aria-label="Ver mapa 1 - Vila do posto Shell"><img src="1/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="1/mapa.html"><b>1</b><span>Vila do posto Shell</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1qwtx6ReVpR6BbHi8c3tcftOj0W7k3Z0" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="1/mapa.pdf" download="Territorio_01_Vila_do_posto_Shell.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="1/mapa.png" download="Territorio_01_Vila_do_posto_Shell.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="2" data-b="2 sao mateus"><a class="mini zoom" href="2/mapa.png" data-nome="2 - São Mateus" aria-label="Ver mapa 2 - São Mateus"><img src="2/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="2/mapa.html"><b>2</b><span>São Mateus</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=10fyl46l2eIp6yfiU_Ew3S4Bzc0A4G4c" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="2/mapa.pdf" download="Territorio_02_Sao_Mateus.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="2/mapa.png" download="Territorio_02_Sao_Mateus.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="3" data-b="3 sao lucas 1"><a class="mini zoom" href="3/mapa.png" data-nome="3 - São Lucas 1" aria-label="Ver mapa 3 - São Lucas 1"><img src="3/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="3/mapa.html"><b>3</b><span>São Lucas 1</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1Hq-xEl55kY9yt8-HF0SsbMCH0y6wyxU" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="3/mapa.pdf" download="Territorio_03_Sao_Lucas_1.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="3/mapa.png" download="Territorio_03_Sao_Lucas_1.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="4" data-b="4 sao lucas 2"><a class="mini zoom" href="4/mapa.png" data-nome="4 - São Lucas 2" aria-label="Ver mapa 4 - São Lucas 2"><img src="4/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="4/mapa.html"><b>4</b><span>São Lucas 2</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1SC7qn7L7dkrJmxBfF7RJuU7YJy4GUaQ" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="4/mapa.pdf" download="Territorio_04_Sao_Lucas_2.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="4/mapa.png" download="Territorio_04_Sao_Lucas_2.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="5" data-b="5 sao marcos 1"><a class="mini zoom" href="5/mapa.png" data-nome="5 - São Marcos 1" aria-label="Ver mapa 5 - São Marcos 1"><img src="5/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="5/mapa.html"><b>5</b><span>São Marcos 1</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1Lc_lapWLscRTnJg7YmNA2pQekVH0PFo" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="5/mapa.pdf" download="Territorio_05_Sao_Marcos_1.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="5/mapa.png" download="Territorio_05_Sao_Marcos_1.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="6" data-b="6 sao marcos 2"><a class="mini zoom" href="6/mapa.png" data-nome="6 - São Marcos 2" aria-label="Ver mapa 6 - São Marcos 2"><img src="6/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="6/mapa.html"><b>6</b><span>São Marcos 2</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1Ye1f10FzKE9zmk2usZ_Iq99uvNJkiYQ" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="6/mapa.pdf" download="Territorio_06_Sao_Marcos_2.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="6/mapa.png" download="Territorio_06_Sao_Marcos_2.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="7" data-b="7 sao marcos 3"><a class="mini zoom" href="7/mapa.png" data-nome="7 - São Marcos 3" aria-label="Ver mapa 7 - São Marcos 3"><img src="7/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="7/mapa.html"><b>7</b><span>São Marcos 3</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=16lZs7qHB_6TzTncOwr2xTG_iMa1-t9o" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="7/mapa.pdf" download="Territorio_07_Sao_Marcos_3.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="7/mapa.png" download="Territorio_07_Sao_Marcos_3.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="8" data-b="8 sao marcos 4"><a class="mini zoom" href="8/mapa.png" data-nome="8 - São Marcos 4" aria-label="Ver mapa 8 - São Marcos 4"><img src="8/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="8/mapa.html"><b>8</b><span>São Marcos 4</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1BLKFi-vfIQYHbSw1JZqR-4de4pXTnGo" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="8/mapa.pdf" download="Territorio_08_Sao_Marcos_4.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="8/mapa.png" download="Territorio_08_Sao_Marcos_4.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="9" data-b="9 nova esperanca"><a class="mini zoom" href="9/mapa.png" data-nome="9 - Nova Esperança" aria-label="Ver mapa 9 - Nova Esperança"><img src="9/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="9/mapa.html"><b>9</b><span>Nova Esperança</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1lYvDY8E2vYNGr8DvzZWU_Ay17vPW9vk" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="9/mapa.pdf" download="Territorio_09_Nova_Esperanca.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="9/mapa.png" download="Territorio_09_Nova_Esperanca.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="10" data-b="10 mirador"><a class="mini zoom" href="10/mapa.png" data-nome="10 - Mirador" aria-label="Ver mapa 10 - Mirador"><img src="10/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="10/mapa.html"><b>10</b><span>Mirador</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1wOcXSxxNmo6ZWuI0hFTFVz8YqtDut4o" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="10/mapa.pdf" download="Territorio_10_Mirador.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="10/mapa.png" download="Territorio_10_Mirador.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="11" data-b="11 recanto do universo 1"><a class="mini zoom" href="11/mapa.png" data-nome="11 - Recanto do Universo 1" aria-label="Ver mapa 11 - Recanto do Universo 1"><img src="11/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="11/mapa.html"><b>11</b><span>Recanto do Universo 1</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=17o-eyBGgf3nZgxVQAd6FH3lDWn-_E7w" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="11/mapa.pdf" download="Territorio_11_Recanto_do_Universo_1.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="11/mapa.png" download="Territorio_11_Recanto_do_Universo_1.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="12" data-b="12 recanto do universo 2"><a class="mini zoom" href="12/mapa.png" data-nome="12 - Recanto do Universo 2" aria-label="Ver mapa 12 - Recanto do Universo 2"><img src="12/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="12/mapa.html"><b>12</b><span>Recanto do Universo 2</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=173g_ZzTvu73ju2Cdz9446CB1RZIdzDo" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="12/mapa.pdf" download="Territorio_12_Recanto_do_Universo_2.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="12/mapa.png" download="Territorio_12_Recanto_do_Universo_2.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="13" data-b="13 recanto do universo 3"><a class="mini zoom" href="13/mapa.png" data-nome="13 - Recanto do Universo 3" aria-label="Ver mapa 13 - Recanto do Universo 3"><img src="13/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="13/mapa.html"><b>13</b><span>Recanto do Universo 3</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=11BogffCavG1Hobs5t5xHwg8yBRHt1Z0" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="13/mapa.pdf" download="Territorio_13_Recanto_do_Universo_3.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="13/mapa.png" download="Territorio_13_Recanto_do_Universo_3.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="14" data-b="14 recanto do universo 4"><a class="mini zoom" href="14/mapa.png" data-nome="14 - Recanto do Universo 4" aria-label="Ver mapa 14 - Recanto do Universo 4"><img src="14/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="14/mapa.html"><b>14</b><span>Recanto do Universo 4</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1VT8XiWsnoBnMUYK1HRtJjcc3IxNZtlc" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="14/mapa.pdf" download="Territorio_14_Recanto_do_Universo_4.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="14/mapa.png" download="Territorio_14_Recanto_do_Universo_4.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="15" data-b="15 mirian"><a class="mini zoom" href="15/mapa.png" data-nome="15 - Mirian" aria-label="Ver mapa 15 - Mirian"><img src="15/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="15/mapa.html"><b>15</b><span>Mirian</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1r_wjZKxULxdFn1T5MQcgPixtSeBNwHM" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="15/mapa.pdf" download="Territorio_15_Mirian.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="15/mapa.png" download="Territorio_15_Mirian.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="16" data-b="16 nova conquista"><a class="mini zoom" href="16/mapa.png" data-nome="16 - Nova Conquista" aria-label="Ver mapa 16 - Nova Conquista"><img src="16/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="16/mapa.html"><b>16</b><span>Nova Conquista</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=11oOiPaj0jderhCtXUEKMO3XFaydiAi4" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="16/mapa.pdf" download="Territorio_16_Nova_Conquista.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="16/mapa.png" download="Territorio_16_Nova_Conquista.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="17" data-b="17 capela"><a class="mini zoom" href="17/mapa.png" data-nome="17 - Capela" aria-label="Ver mapa 17 - Capela"><img src="17/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="17/mapa.html"><b>17</b><span>Capela</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1KZw8yVorQqFDfY_DbUTxusE-WGuukdc" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="17/mapa.pdf" download="Territorio_17_Capela.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="17/mapa.png" download="Territorio_17_Capela.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="18" data-b="18 figueira"><a class="mini zoom" href="18/mapa.png" data-nome="18 - Figueira" aria-label="Ver mapa 18 - Figueira"><img src="18/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="18/mapa.html"><b>18</b><span>Figueira</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=12wxfWI-n2INnBPxPtFetVx2rzokOKls" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="18/mapa.pdf" download="Territorio_18_Figueira.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="18/mapa.png" download="Territorio_18_Figueira.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="19" data-b="19 portao vermelho 1"><a class="mini zoom" href="19/mapa.png" data-nome="19 - Portão Vermelho 1" aria-label="Ver mapa 19 - Portão Vermelho 1"><img src="19/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="19/mapa.html"><b>19</b><span>Portão Vermelho 1</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1aKF7yHWKnlmJuUOpNBkxZ-F0mSRcNDQ" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="19/mapa.pdf" download="Territorio_19_Portao_Vermelho_1.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="19/mapa.png" download="Territorio_19_Portao_Vermelho_1.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="20" data-b="20 portao vermelho 2"><a class="mini zoom" href="20/mapa.png" data-nome="20 - Portão Vermelho 2" aria-label="Ver mapa 20 - Portão Vermelho 2"><img src="20/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="20/mapa.html"><b>20</b><span>Portão Vermelho 2</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1gwjBWOtHL7m1xaZeRylSprDZsVUFiKI" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="20/mapa.pdf" download="Territorio_20_Portao_Vermelho_2.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="20/mapa.png" download="Territorio_20_Portao_Vermelho_2.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="21" data-b="21 portao vermelho 3"><a class="mini zoom" href="21/mapa.png" data-nome="21 - Portão Vermelho 3" aria-label="Ver mapa 21 - Portão Vermelho 3"><img src="21/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="21/mapa.html"><b>21</b><span>Portão Vermelho 3</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1i1qDyLlNLYWZX2d-nBbKzs-Z0ODgamw" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="21/mapa.pdf" download="Territorio_21_Portao_Vermelho_3.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="21/mapa.png" download="Territorio_21_Portao_Vermelho_3.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="22" data-b="22 portao vermelho 4"><a class="mini zoom" href="22/mapa.png" data-nome="22 - Portão Vermelho 4" aria-label="Ver mapa 22 - Portão Vermelho 4"><img src="22/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="22/mapa.html"><b>22</b><span>Portão Vermelho 4</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1DrBQwZoFhQnzu36zGQr12HXxNwUTRtY" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="22/mapa.pdf" download="Territorio_22_Portao_Vermelho_4.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="22/mapa.png" download="Territorio_22_Portao_Vermelho_4.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="23" data-b="23 portao vermelho 5"><a class="mini zoom" href="23/mapa.png" data-nome="23 - Portão Vermelho 5" aria-label="Ver mapa 23 - Portão Vermelho 5"><img src="23/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="23/mapa.html"><b>23</b><span>Portão Vermelho 5</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=14HCSDxwjjbiD4obtKkGUshgotY-8b4c" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="23/mapa.pdf" download="Territorio_23_Portao_Vermelho_5.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="23/mapa.png" download="Territorio_23_Portao_Vermelho_5.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="24" data-b="24 jd. vargem grande 1"><a class="mini zoom" href="24/mapa.png" data-nome="24 - Jd. Vargem Grande 1" aria-label="Ver mapa 24 - Jd. Vargem Grande 1"><img src="24/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="24/mapa.html"><b>24</b><span>Jd. Vargem Grande 1</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=18GO7AFH4301U-zy3nAyNlE7aoubfRZI" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="24/mapa.pdf" download="Territorio_24_Jd_Vargem_Grande_1.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="24/mapa.png" download="Territorio_24_Jd_Vargem_Grande_1.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="25" data-b="25 jd. vargem grande 2"><a class="mini zoom" href="25/mapa.png" data-nome="25 - Jd. Vargem Grande 2" aria-label="Ver mapa 25 - Jd. Vargem Grande 2"><img src="25/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="25/mapa.html"><b>25</b><span>Jd. Vargem Grande 2</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1zibrwxAHq1idrRby1jdBYWaRm8Ernb8" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="25/mapa.pdf" download="Territorio_25_Jd_Vargem_Grande_2.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="25/mapa.png" download="Territorio_25_Jd_Vargem_Grande_2.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="26" data-b="26 portao vermelho - padaria 1"><a class="mini zoom" href="26/mapa.png" data-nome="26 - Portão Vermelho - Padaria 1" aria-label="Ver mapa 26 - Portão Vermelho - Padaria 1"><img src="26/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="26/mapa.html"><b>26</b><span>Portão Vermelho - Padaria 1</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=117zAm1dnGSn1thD-JO_RTjrw04wXNzQ" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="26/mapa.pdf" download="Territorio_26_Portao_Vermelho_Padaria_1.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="26/mapa.png" download="Territorio_26_Portao_Vermelho_Padaria_1.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="27" data-b="27 portao vermelho - padaria 2"><a class="mini zoom" href="27/mapa.png" data-nome="27 - Portão Vermelho - Padaria 2" aria-label="Ver mapa 27 - Portão Vermelho - Padaria 2"><img src="27/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="27/mapa.html"><b>27</b><span>Portão Vermelho - Padaria 2</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=17RZ6ZamSKUWIsFFn3BbOJxZIBzwil6g" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="27/mapa.pdf" download="Territorio_27_Portao_Vermelho_Padaria_2.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="27/mapa.png" download="Territorio_27_Portao_Vermelho_Padaria_2.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="28" data-b="28 portao vermelho - padaria 3"><a class="mini zoom" href="28/mapa.png" data-nome="28 - Portão Vermelho - Padaria 3" aria-label="Ver mapa 28 - Portão Vermelho - Padaria 3"><img src="28/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="28/mapa.html"><b>28</b><span>Portão Vermelho - Padaria 3</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1A89H9R6ymICAo0lpfxERiE5i_LixQJI" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="28/mapa.pdf" download="Territorio_28_Portao_Vermelho_Padaria_3.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="28/mapa.png" download="Territorio_28_Portao_Vermelho_Padaria_3.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="29" data-b="29 planalto"><a class="mini zoom" href="29/mapa.png" data-nome="29 - Planalto" aria-label="Ver mapa 29 - Planalto"><img src="29/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="29/mapa.html"><b>29</b><span>Planalto</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1Fg4XOc67fJqcFCYOSAOThBLfA_wuq5M" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="29/mapa.pdf" download="Territorio_29_Planalto.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="29/mapa.png" download="Territorio_29_Planalto.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="30" data-b="30 maracanduva"><a class="mini zoom" href="30/mapa.png" data-nome="30 - Maracanduva" aria-label="Ver mapa 30 - Maracanduva"><img src="30/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="30/mapa.html"><b>30</b><span>Maracanduva</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1vS0bTJ-DyGMBhAtsAlr5pyYXI5v3ARk" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="30/mapa.pdf" download="Territorio_30_Maracanduva.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="30/mapa.png" download="Territorio_30_Maracanduva.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li data-n="isolado" data-b="isolado isolado"><a class="mini zoom" href="isolado/mapa.png" data-nome="Isolado" aria-label="Ver mapa Isolado"><img src="isolado/mini.jpg" alt="" width="104" height="72" loading="lazy"></a><div class="corpo"><a class="nome" href="isolado/mapa.html"><b></b><span>Isolado</span></a><div class="ic"><a class="bx maps" href="https://www.google.com/maps/d/viewer?mid=1O77MU62zZHCASU2dqmFJwn_6dhnmP_Q" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Maps</a><a class="bx" href="isolado/mapa.pdf" download="Territorio_Isolado.pdf" aria-label="Baixar PDF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>PDF</a><a class="bx" href="isolado/mapa.png" download="Territorio_Isolado.png" aria-label="Baixar imagem"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 5 5"/><path d="M18 14v8"/><path d="m15 19 3 3 3-3"/></svg>Imagem</a></div></div><svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li></ul><p class="vazio" id="vazio">Nenhum território encontrado.</p></div><script>var q=document.getElementById("q"),li=[].slice.call(document.querySelectorAll("#lista li")),vz=document.getElementById("vazio");function n(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}q.addEventListener("input",function(){var t=n(q.value),d=/^\d+$/.test(t),k=0;li.forEach(function(e){var ok=!t||(d?e.dataset.n.indexOf(t)==0:e.dataset.b.indexOf(t)>=0);e.hidden=!ok;if(ok)k++});vz.style.display=k?"none":"block";document.getElementById("lista").style.display=k?"":"none"});</script><div id="zoom" role="dialog" aria-modal="true" aria-label="Mapa"><div class="barra"><span></span><button type="button" aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><img alt=""></div><script>var z=document.getElementById("zoom"),zi=z.querySelector("img"),zt=z.querySelector(".barra span");function some(){z.classList.remove("on");zi.removeAttribute("src");document.body.style.overflow=""}function fechar(){if(location.hash=="#mapa")history.back();else some()}document.querySelectorAll("a.zoom").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();zi.src=a.getAttribute("href");zi.alt=zt.textContent=a.dataset.nome||"";z.classList.add("on");z.scrollTop=0;document.body.style.overflow="hidden";history.pushState(null,"","#mapa")})});z.querySelector("button").addEventListener("click",fechar);addEventListener("popstate",some);addEventListener("keydown",function(e){if(e.key=="Escape"&&z.classList.contains("on"))fechar()});</script></body></html>
+  <main class="in conteudo">
+    <ul class="lista" id="lista">
+      <li class="item" data-num="1" data-busca="1 vila do posto shell">
+        <a class="item-mini zoom" href="1/mapa.png" data-nome="1 - Vila do posto Shell" aria-label="Ver mapa 1 - Vila do posto Shell">
+          <img src="1/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="1/mapa.html"><b>1</b><span>Vila do posto Shell</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1qwtx6ReVpR6BbHi8c3tcftOj0W7k3Z0" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="1/mapa.pdf" download="Territorio_01_Vila_do_posto_Shell.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="1/mapa.png" download="Territorio_01_Vila_do_posto_Shell.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="2" data-busca="2 sao mateus">
+        <a class="item-mini zoom" href="2/mapa.png" data-nome="2 - São Mateus" aria-label="Ver mapa 2 - São Mateus">
+          <img src="2/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="2/mapa.html"><b>2</b><span>São Mateus</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=10fyl46l2eIp6yfiU_Ew3S4Bzc0A4G4c" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="2/mapa.pdf" download="Territorio_02_Sao_Mateus.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="2/mapa.png" download="Territorio_02_Sao_Mateus.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="3" data-busca="3 sao lucas 1">
+        <a class="item-mini zoom" href="3/mapa.png" data-nome="3 - São Lucas 1" aria-label="Ver mapa 3 - São Lucas 1">
+          <img src="3/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="3/mapa.html"><b>3</b><span>São Lucas 1</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1Hq-xEl55kY9yt8-HF0SsbMCH0y6wyxU" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="3/mapa.pdf" download="Territorio_03_Sao_Lucas_1.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="3/mapa.png" download="Territorio_03_Sao_Lucas_1.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="4" data-busca="4 sao lucas 2">
+        <a class="item-mini zoom" href="4/mapa.png" data-nome="4 - São Lucas 2" aria-label="Ver mapa 4 - São Lucas 2">
+          <img src="4/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="4/mapa.html"><b>4</b><span>São Lucas 2</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1SC7qn7L7dkrJmxBfF7RJuU7YJy4GUaQ" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="4/mapa.pdf" download="Territorio_04_Sao_Lucas_2.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="4/mapa.png" download="Territorio_04_Sao_Lucas_2.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="5" data-busca="5 sao marcos 1">
+        <a class="item-mini zoom" href="5/mapa.png" data-nome="5 - São Marcos 1" aria-label="Ver mapa 5 - São Marcos 1">
+          <img src="5/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="5/mapa.html"><b>5</b><span>São Marcos 1</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1Lc_lapWLscRTnJg7YmNA2pQekVH0PFo" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="5/mapa.pdf" download="Territorio_05_Sao_Marcos_1.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="5/mapa.png" download="Territorio_05_Sao_Marcos_1.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="6" data-busca="6 sao marcos 2">
+        <a class="item-mini zoom" href="6/mapa.png" data-nome="6 - São Marcos 2" aria-label="Ver mapa 6 - São Marcos 2">
+          <img src="6/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="6/mapa.html"><b>6</b><span>São Marcos 2</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1Ye1f10FzKE9zmk2usZ_Iq99uvNJkiYQ" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="6/mapa.pdf" download="Territorio_06_Sao_Marcos_2.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="6/mapa.png" download="Territorio_06_Sao_Marcos_2.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="7" data-busca="7 sao marcos 3">
+        <a class="item-mini zoom" href="7/mapa.png" data-nome="7 - São Marcos 3" aria-label="Ver mapa 7 - São Marcos 3">
+          <img src="7/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="7/mapa.html"><b>7</b><span>São Marcos 3</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=16lZs7qHB_6TzTncOwr2xTG_iMa1-t9o" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="7/mapa.pdf" download="Territorio_07_Sao_Marcos_3.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="7/mapa.png" download="Territorio_07_Sao_Marcos_3.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="8" data-busca="8 sao marcos 4">
+        <a class="item-mini zoom" href="8/mapa.png" data-nome="8 - São Marcos 4" aria-label="Ver mapa 8 - São Marcos 4">
+          <img src="8/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="8/mapa.html"><b>8</b><span>São Marcos 4</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1BLKFi-vfIQYHbSw1JZqR-4de4pXTnGo" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="8/mapa.pdf" download="Territorio_08_Sao_Marcos_4.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="8/mapa.png" download="Territorio_08_Sao_Marcos_4.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="9" data-busca="9 nova esperanca">
+        <a class="item-mini zoom" href="9/mapa.png" data-nome="9 - Nova Esperança" aria-label="Ver mapa 9 - Nova Esperança">
+          <img src="9/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="9/mapa.html"><b>9</b><span>Nova Esperança</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1lYvDY8E2vYNGr8DvzZWU_Ay17vPW9vk" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="9/mapa.pdf" download="Territorio_09_Nova_Esperanca.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="9/mapa.png" download="Territorio_09_Nova_Esperanca.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="10" data-busca="10 mirador">
+        <a class="item-mini zoom" href="10/mapa.png" data-nome="10 - Mirador" aria-label="Ver mapa 10 - Mirador">
+          <img src="10/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="10/mapa.html"><b>10</b><span>Mirador</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1wOcXSxxNmo6ZWuI0hFTFVz8YqtDut4o" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="10/mapa.pdf" download="Territorio_10_Mirador.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="10/mapa.png" download="Territorio_10_Mirador.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="11" data-busca="11 recanto do universo 1">
+        <a class="item-mini zoom" href="11/mapa.png" data-nome="11 - Recanto do Universo 1" aria-label="Ver mapa 11 - Recanto do Universo 1">
+          <img src="11/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="11/mapa.html"><b>11</b><span>Recanto do Universo 1</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=17o-eyBGgf3nZgxVQAd6FH3lDWn-_E7w" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="11/mapa.pdf" download="Territorio_11_Recanto_do_Universo_1.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="11/mapa.png" download="Territorio_11_Recanto_do_Universo_1.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="12" data-busca="12 recanto do universo 2">
+        <a class="item-mini zoom" href="12/mapa.png" data-nome="12 - Recanto do Universo 2" aria-label="Ver mapa 12 - Recanto do Universo 2">
+          <img src="12/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="12/mapa.html"><b>12</b><span>Recanto do Universo 2</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=173g_ZzTvu73ju2Cdz9446CB1RZIdzDo" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="12/mapa.pdf" download="Territorio_12_Recanto_do_Universo_2.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="12/mapa.png" download="Territorio_12_Recanto_do_Universo_2.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="13" data-busca="13 recanto do universo 3">
+        <a class="item-mini zoom" href="13/mapa.png" data-nome="13 - Recanto do Universo 3" aria-label="Ver mapa 13 - Recanto do Universo 3">
+          <img src="13/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="13/mapa.html"><b>13</b><span>Recanto do Universo 3</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=11BogffCavG1Hobs5t5xHwg8yBRHt1Z0" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="13/mapa.pdf" download="Territorio_13_Recanto_do_Universo_3.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="13/mapa.png" download="Territorio_13_Recanto_do_Universo_3.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="14" data-busca="14 recanto do universo 4">
+        <a class="item-mini zoom" href="14/mapa.png" data-nome="14 - Recanto do Universo 4" aria-label="Ver mapa 14 - Recanto do Universo 4">
+          <img src="14/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="14/mapa.html"><b>14</b><span>Recanto do Universo 4</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1VT8XiWsnoBnMUYK1HRtJjcc3IxNZtlc" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="14/mapa.pdf" download="Territorio_14_Recanto_do_Universo_4.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="14/mapa.png" download="Territorio_14_Recanto_do_Universo_4.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="15" data-busca="15 mirian">
+        <a class="item-mini zoom" href="15/mapa.png" data-nome="15 - Mirian" aria-label="Ver mapa 15 - Mirian">
+          <img src="15/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="15/mapa.html"><b>15</b><span>Mirian</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1r_wjZKxULxdFn1T5MQcgPixtSeBNwHM" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="15/mapa.pdf" download="Territorio_15_Mirian.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="15/mapa.png" download="Territorio_15_Mirian.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="16" data-busca="16 nova conquista">
+        <a class="item-mini zoom" href="16/mapa.png" data-nome="16 - Nova Conquista" aria-label="Ver mapa 16 - Nova Conquista">
+          <img src="16/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="16/mapa.html"><b>16</b><span>Nova Conquista</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=11oOiPaj0jderhCtXUEKMO3XFaydiAi4" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="16/mapa.pdf" download="Territorio_16_Nova_Conquista.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="16/mapa.png" download="Territorio_16_Nova_Conquista.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="17" data-busca="17 capela">
+        <a class="item-mini zoom" href="17/mapa.png" data-nome="17 - Capela" aria-label="Ver mapa 17 - Capela">
+          <img src="17/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="17/mapa.html"><b>17</b><span>Capela</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1KZw8yVorQqFDfY_DbUTxusE-WGuukdc" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="17/mapa.pdf" download="Territorio_17_Capela.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="17/mapa.png" download="Territorio_17_Capela.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="18" data-busca="18 figueira">
+        <a class="item-mini zoom" href="18/mapa.png" data-nome="18 - Figueira" aria-label="Ver mapa 18 - Figueira">
+          <img src="18/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="18/mapa.html"><b>18</b><span>Figueira</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=12wxfWI-n2INnBPxPtFetVx2rzokOKls" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="18/mapa.pdf" download="Territorio_18_Figueira.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="18/mapa.png" download="Territorio_18_Figueira.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="19" data-busca="19 portao vermelho 1">
+        <a class="item-mini zoom" href="19/mapa.png" data-nome="19 - Portão Vermelho 1" aria-label="Ver mapa 19 - Portão Vermelho 1">
+          <img src="19/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="19/mapa.html"><b>19</b><span>Portão Vermelho 1</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1aKF7yHWKnlmJuUOpNBkxZ-F0mSRcNDQ" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="19/mapa.pdf" download="Territorio_19_Portao_Vermelho_1.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="19/mapa.png" download="Territorio_19_Portao_Vermelho_1.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="20" data-busca="20 portao vermelho 2">
+        <a class="item-mini zoom" href="20/mapa.png" data-nome="20 - Portão Vermelho 2" aria-label="Ver mapa 20 - Portão Vermelho 2">
+          <img src="20/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="20/mapa.html"><b>20</b><span>Portão Vermelho 2</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1gwjBWOtHL7m1xaZeRylSprDZsVUFiKI" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="20/mapa.pdf" download="Territorio_20_Portao_Vermelho_2.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="20/mapa.png" download="Territorio_20_Portao_Vermelho_2.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="21" data-busca="21 portao vermelho 3">
+        <a class="item-mini zoom" href="21/mapa.png" data-nome="21 - Portão Vermelho 3" aria-label="Ver mapa 21 - Portão Vermelho 3">
+          <img src="21/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="21/mapa.html"><b>21</b><span>Portão Vermelho 3</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1i1qDyLlNLYWZX2d-nBbKzs-Z0ODgamw" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="21/mapa.pdf" download="Territorio_21_Portao_Vermelho_3.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="21/mapa.png" download="Territorio_21_Portao_Vermelho_3.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="22" data-busca="22 portao vermelho 4">
+        <a class="item-mini zoom" href="22/mapa.png" data-nome="22 - Portão Vermelho 4" aria-label="Ver mapa 22 - Portão Vermelho 4">
+          <img src="22/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="22/mapa.html"><b>22</b><span>Portão Vermelho 4</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1DrBQwZoFhQnzu36zGQr12HXxNwUTRtY" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="22/mapa.pdf" download="Territorio_22_Portao_Vermelho_4.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="22/mapa.png" download="Territorio_22_Portao_Vermelho_4.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="23" data-busca="23 portao vermelho 5">
+        <a class="item-mini zoom" href="23/mapa.png" data-nome="23 - Portão Vermelho 5" aria-label="Ver mapa 23 - Portão Vermelho 5">
+          <img src="23/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="23/mapa.html"><b>23</b><span>Portão Vermelho 5</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=14HCSDxwjjbiD4obtKkGUshgotY-8b4c" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="23/mapa.pdf" download="Territorio_23_Portao_Vermelho_5.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="23/mapa.png" download="Territorio_23_Portao_Vermelho_5.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="24" data-busca="24 jd. vargem grande 1">
+        <a class="item-mini zoom" href="24/mapa.png" data-nome="24 - Jd. Vargem Grande 1" aria-label="Ver mapa 24 - Jd. Vargem Grande 1">
+          <img src="24/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="24/mapa.html"><b>24</b><span>Jd. Vargem Grande 1</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=18GO7AFH4301U-zy3nAyNlE7aoubfRZI" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="24/mapa.pdf" download="Territorio_24_Jd_Vargem_Grande_1.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="24/mapa.png" download="Territorio_24_Jd_Vargem_Grande_1.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="25" data-busca="25 jd. vargem grande 2">
+        <a class="item-mini zoom" href="25/mapa.png" data-nome="25 - Jd. Vargem Grande 2" aria-label="Ver mapa 25 - Jd. Vargem Grande 2">
+          <img src="25/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="25/mapa.html"><b>25</b><span>Jd. Vargem Grande 2</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1zibrwxAHq1idrRby1jdBYWaRm8Ernb8" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="25/mapa.pdf" download="Territorio_25_Jd_Vargem_Grande_2.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="25/mapa.png" download="Territorio_25_Jd_Vargem_Grande_2.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="26" data-busca="26 portao vermelho - padaria 1">
+        <a class="item-mini zoom" href="26/mapa.png" data-nome="26 - Portão Vermelho - Padaria 1" aria-label="Ver mapa 26 - Portão Vermelho - Padaria 1">
+          <img src="26/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="26/mapa.html"><b>26</b><span>Portão Vermelho - Padaria 1</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=117zAm1dnGSn1thD-JO_RTjrw04wXNzQ" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="26/mapa.pdf" download="Territorio_26_Portao_Vermelho_Padaria_1.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="26/mapa.png" download="Territorio_26_Portao_Vermelho_Padaria_1.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="27" data-busca="27 portao vermelho - padaria 2">
+        <a class="item-mini zoom" href="27/mapa.png" data-nome="27 - Portão Vermelho - Padaria 2" aria-label="Ver mapa 27 - Portão Vermelho - Padaria 2">
+          <img src="27/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="27/mapa.html"><b>27</b><span>Portão Vermelho - Padaria 2</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=17RZ6ZamSKUWIsFFn3BbOJxZIBzwil6g" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="27/mapa.pdf" download="Territorio_27_Portao_Vermelho_Padaria_2.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="27/mapa.png" download="Territorio_27_Portao_Vermelho_Padaria_2.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="28" data-busca="28 portao vermelho - padaria 3">
+        <a class="item-mini zoom" href="28/mapa.png" data-nome="28 - Portão Vermelho - Padaria 3" aria-label="Ver mapa 28 - Portão Vermelho - Padaria 3">
+          <img src="28/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="28/mapa.html"><b>28</b><span>Portão Vermelho - Padaria 3</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1A89H9R6ymICAo0lpfxERiE5i_LixQJI" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="28/mapa.pdf" download="Territorio_28_Portao_Vermelho_Padaria_3.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="28/mapa.png" download="Territorio_28_Portao_Vermelho_Padaria_3.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="29" data-busca="29 planalto">
+        <a class="item-mini zoom" href="29/mapa.png" data-nome="29 - Planalto" aria-label="Ver mapa 29 - Planalto">
+          <img src="29/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="29/mapa.html"><b>29</b><span>Planalto</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1Fg4XOc67fJqcFCYOSAOThBLfA_wuq5M" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="29/mapa.pdf" download="Territorio_29_Planalto.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="29/mapa.png" download="Territorio_29_Planalto.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="30" data-busca="30 maracanduva">
+        <a class="item-mini zoom" href="30/mapa.png" data-nome="30 - Maracanduva" aria-label="Ver mapa 30 - Maracanduva">
+          <img src="30/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="30/mapa.html"><b>30</b><span>Maracanduva</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1vS0bTJ-DyGMBhAtsAlr5pyYXI5v3ARk" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="30/mapa.pdf" download="Territorio_30_Maracanduva.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="30/mapa.png" download="Territorio_30_Maracanduva.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+      <li class="item" data-num="isolado" data-busca="isolado isolado">
+        <a class="item-mini zoom" href="isolado/mapa.png" data-nome="Isolado" aria-label="Ver mapa Isolado">
+          <img src="isolado/mini.jpg" alt="" width="104" height="72" loading="lazy">
+        </a>
+        <div class="item-corpo">
+          <a class="item-nome" href="isolado/mapa.html"><b></b><span>Isolado</span></a>
+          <div class="item-acoes">
+            <a class="bt bt-maps" href="https://www.google.com/maps/d/viewer?mid=1O77MU62zZHCASU2dqmFJwn_6dhnmP_Q" target="_blank" rel="noopener"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#pin"/></svg>Maps</a>
+            <a class="bt" href="isolado/mapa.pdf" download="Territorio_Isolado.pdf" aria-label="Baixar PDF"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-pdf"/></svg>PDF</a>
+            <a class="bt" href="isolado/mapa.png" download="Territorio_Isolado.png" aria-label="Baixar imagem"><svg class="i i-sm" aria-hidden="true"><use href="assets/icones.svg#baixar-imagem"/></svg>Imagem</a>
+          </div>
+        </div>
+        <svg class="i item-seta" aria-hidden="true"><use href="assets/icones.svg#seta"/></svg>
+      </li>
+    </ul>
+    <p class="vazio" id="vazio">Nenhum território encontrado.</p>
+  </main>
+
+  <div class="zoom-tela" id="zoom" role="dialog" aria-modal="true" aria-label="Mapa">
+    <div class="zoom-barra">
+      <span class="zoom-titulo"></span>
+      <button class="zoom-fechar" type="button" aria-label="Fechar"><svg class="i i-lg" aria-hidden="true"><use href="assets/icones.svg#fechar"/></svg></button>
+    </div>
+    <img alt="">
+  </div>
+
+  <script src="assets/app.js?v=bf0cd02b"></script>
+</body>
+</html>
