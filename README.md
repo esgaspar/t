@@ -32,9 +32,9 @@ O mapa com todos os territórios e o PDF com todos os cartões ficam em `mapaGer
 
 | Endereço | O que é |
 |---|---|
-| `/t/` | lista com busca, mapa geral e PDF com todos |
+| `/t/` | lista com busca, mapa geral, PDF com todos e compartilhar em cada território |
 | `/t/<id>/` | **QR code**: vai direto ao Google Maps (HTML estático, sem carregar o app) |
-| `/t/<id>/mapa` | página do território |
+| `/t/<id>/mapa` | página do território (Maps, PDF, imagem, compartilhar) |
 | `/t/<id>/mapa.html` | endereço antigo, leva à página do território |
 
 ## Estrutura
@@ -54,9 +54,10 @@ src/
       regras.ts           ← regras (links, nomes, busca); usado também no build
       config.service.ts   ← lê o territorios.json
       zoom.service.ts     ← mapa ampliado
+      compartilhar.service.ts ← compartilhar imagem/PDF (WhatsApp etc.)
     componentes/          ← peças reutilizáveis (.ts + .html + .css)
       icone/  botao/  cabecalho/  campo-busca/
-      item-territorio/  previa-mapa/  zoom-mapa/  mensagem/
+      item-territorio/  previa-mapa/  zoom-mapa/  menu-compartilhar/  mensagem/
     paginas/
       lista/  territorio/  nao-encontrado/
 scripts/
@@ -77,9 +78,16 @@ scripts/
 | `<li app-item-territorio [territorio]="t">` | linha da lista |
 | `<app-previa-mapa [territorio]="t">` | imagem do cartão que amplia ao tocar |
 | `<app-zoom-mapa>` | mapa ampliado (um só, no `app.html`) |
+| `<app-menu-compartilhar>` | menu Imagem/PDF (um só, no `app.html`) |
 | `<app-mensagem>` | aviso centralizado |
 
 A identidade visual segue a do jw.org: fonte Noto Sans, azul `#4a6da7`, fundo `#f1f1f1`, cantos de 4 px.
+
+## Compartilhar
+
+- No celular abre a janela de compartilhamento do sistema com o arquivo anexado: escolha o WhatsApp e a conversa.
+- Imagem vai com a legenda "Território 4 - São Lucas 2" e o link curto do território. PDF vai sem texto.
+- No computador (sem compartilhamento de arquivos), abre o WhatsApp com o texto e o link do arquivo.
 
 ## Rodar no computador
 

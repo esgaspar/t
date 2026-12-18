@@ -17,6 +17,9 @@
       <a app-botao formato="bloco" variante="contorno" icone="baixar-imagem" [href]="t.imagem" [attr.download]="t.nomeDoArquivo + '.png'">Baixar imagem</a>
     </nav>
 
+    <button app-botao class="compartilhar" type="button" variante="contorno" icone="compartilhar"
+            (click)="compartilhar.abrir(t)">Compartilhar</button>
+
     <app-previa-mapa [territorio]="t" />
   } @else if (config.carregando()) {
     <app-mensagem>Carregando…</app-mensagem>

@@ -6,6 +6,7 @@ import { Cabecalho } from '../../componentes/cabecalho/cabecalho';
 import { Icone } from '../../componentes/icone/icone';
 import { Mensagem } from '../../componentes/mensagem/mensagem';
 import { PreviaMapa } from '../../componentes/previa-mapa/previa-mapa';
+import { CompartilharService } from '../../dados/compartilhar.service';
 import { ConfigService } from '../../dados/config.service';
 
 /** Página de um território: /t/<id>/mapa */
@@ -20,6 +21,7 @@ export class TerritorioPage {
   readonly id = input.required<string>();
 
   protected readonly config = inject(ConfigService);
+  protected readonly compartilhar = inject(CompartilharService);
   protected readonly territorio = computed(() => this.config.territorio(this.id()));
 
   constructor() {

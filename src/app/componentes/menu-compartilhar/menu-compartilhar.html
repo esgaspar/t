@@ -1,0 +1,28 @@
+@if (servico.territorio(); as t) {
+  @let estado = servico.estado();
+
+  <div class="fundo" (click)="servico.fechar()"></div>
+
+  <div class="painel" role="dialog" aria-modal="true" aria-labelledby="titulo-compartilhar">
+    <p class="titulo" id="titulo-compartilhar">Compartilhar</p>
+    <p class="territorio">{{ t.titulo }}</p>
+
+    <button class="opcao" type="button" [disabled]="estado.imagem === 'preparando'" (click)="servico.enviar('imagem')">
+      <app-icone nome="imagem" [tamanho]="22" />
+      <span>
+        <b>Imagem</b>
+        <small>{{ estado.imagem === 'preparando' ? 'Preparando…' : 'Com número, nome e link' }}</small>
+      </span>
+    </button>
+
+    <button class="opcao" type="button" [disabled]="estado.pdf === 'preparando'" (click)="servico.enviar('pdf')">
+      <app-icone nome="documento" [tamanho]="22" />
+      <span>
+        <b>PDF</b>
+        <small>{{ estado.pdf === 'preparando' ? 'Preparando…' : 'Para imprimir' }}</small>
+      </span>
+    </button>
+
+    <button class="cancelar" type="button" (click)="servico.fechar()">Cancelar</button>
+  </div>
+}

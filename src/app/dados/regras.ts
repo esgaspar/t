@@ -98,6 +98,17 @@ export function prepararMapaGeral(config: MapaGeralConfig): MapaGeral {
   };
 }
 
+/** Endereço curto do território (o mesmo do QR code): https://.../t/4/ */
+export function linkCurto(t: Territorio, base: string): string {
+  return new URL(`${t.id}/`, base).href;
+}
+
+/** Legenda enviada junto com a imagem: número, nome e link. */
+export function legendaDoTerritorio(t: Territorio, base: string): string {
+  const nome = t.numero ? `Território ${t.numero} - ${t.nome}` : `Território ${t.nome}`;
+  return `${nome}\n${linkCurto(t, base)}`;
+}
+
 /** Busca por número (começo do número) ou por nome (sem acento). */
 export function filtrarTerritorios(lista: Territorio[], termo: string): Territorio[] {
   const busca = semAcento(termo).toLowerCase().trim();
