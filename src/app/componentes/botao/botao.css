@@ -22,6 +22,16 @@
   justify-content: center;
 }
 
+:host(.redondo) {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+:host(.redondo[data-variante="primario"]:active) {
+  background: #3d5c90;
+}
+
 /* ---------- Formato "bloco": grande, ícone em cima ---------- */
 
 :host([data-formato="bloco"]) {

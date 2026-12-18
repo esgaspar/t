@@ -87,6 +87,8 @@ A identidade visual segue a do jw.org: fonte Noto Sans, azul `#4a6da7`, fundo `#
 
 - No celular abre a janela de compartilhamento do sistema com o arquivo anexado: escolha o WhatsApp e a conversa.
 - Imagem e PDF vão com a legenda "Território 4 - São Lucas 2" e o link curto do território.
+- O WhatsApp descarta a legenda de documentos. Por isso o PDF vai com o nome
+  "Território 4 - São Lucas 2.pdf" e a legenda é copiada: é só colar em "Adicionar legenda".
 - No computador (sem compartilhamento de arquivos), abre o WhatsApp com o texto e o link do arquivo.
 
 ## Rodar no computador

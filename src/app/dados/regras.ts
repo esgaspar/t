@@ -103,10 +103,14 @@ export function linkCurto(t: Territorio, base: string): string {
   return new URL(`${t.id}/`, base).href;
 }
 
+/** "Território 4 - São Lucas 2" ou "Território Isolado". */
+export function nomeCompleto(t: Territorio): string {
+  return t.numero ? `Território ${t.numero} - ${t.nome}` : `Território ${t.nome}`;
+}
+
 /** Legenda enviada junto com a imagem ou o PDF: número, nome e link. */
 export function legendaDoTerritorio(t: Territorio, base: string): string {
-  const nome = t.numero ? `Território ${t.numero} - ${t.nome}` : `Território ${t.nome}`;
-  return `${nome}\n${linkCurto(t, base)}`;
+  return `${nomeCompleto(t)}\n${linkCurto(t, base)}`;
 }
 
 /** Busca por número (começo do número) ou por nome (sem acento). */

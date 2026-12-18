@@ -49,11 +49,20 @@
   min-width: 0;
 }
 
+/* Linha de cima: nome à esquerda, compartilhar à direita */
+.cabeca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
 .nome {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 2px 40px 8px 0; /* espaço para o botão compartilhar, à direita */
   font-weight: 700;
   line-height: 1.3;
 }
@@ -72,13 +81,9 @@
   gap: 6px;
 }
 
-/* ---------- Compartilhar (canto direito, na altura do nome) ---------- */
-
-.compartilhar {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: transparent;
+.cabeca .compartilhar {
+  flex: none;
+  box-shadow: 0 1px 3px rgba(74, 109, 167, .35);
 }
 
 /* ---------- Celular estreito ---------- */
@@ -96,10 +101,5 @@
 
   .acoes {
     gap: 4px;
-  }
-
-  .compartilhar {
-    top: 6px;
-    right: 6px;
   }
 }

@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Territorio, legendaDoTerritorio } from './regras';
+import { Territorio, legendaDoTerritorio, nomeCompleto } from './regras';
 
 export type TipoDeArquivo = 'imagem' | 'pdf';
 export type EstadoDoArquivo = 'preparando' | 'pronto' | 'erro';
@@ -9,6 +9,8 @@ export type EstadoDoArquivo = 'preparando' | 'pronto' | 'erro';
  *
  * No celular usa a janela de compartilhamento do sistema com o arquivo anexado
  * (no Android: escolher WhatsApp e a conversa). Imagem e PDF vão com legenda: número, nome e link.
+ * O WhatsApp usa a legenda na imagem, mas a descarta em documentos; por isso, no PDF,
+ * o nome do arquivo já identifica o território e a legenda é copiada para colar.
  * Onde não dá para compartilhar arquivo (computador), abre o WhatsApp com o texto e o link do arquivo.
  *
  * Os arquivos são baixados assim que o menu abre: o navegador só permite abrir o
@@ -47,8 +49,14 @@ export class CompartilharService {
     const legenda = legendaDoTerritorio(t, document.baseURI);
     const blob = this.arquivos.get(caminho);
 
+    if (tipo === 'pdf') {
+      // Sem await: a cópia não pode atrasar o compartilhamento (que precisa vir logo após o toque).
+      navigator.clipboard?.writeText(legenda).catch(() => undefined);
+    }
+
     if (blob) {
-      const arquivo = new File([blob], `${t.nomeDoArquivo}.${tipo === 'imagem' ? 'png' : 'pdf'}`, {
+      // O WhatsApp mostra o nome do arquivo no balão: "Território 4 - São Lucas 2.pdf".
+      const arquivo = new File([blob], `${nomeCompleto(t)}.${tipo === 'imagem' ? 'png' : 'pdf'}`, {
         type: tipo === 'imagem' ? 'image/png' : 'application/pdf',
       });
       const dados: ShareData = { files: [arquivo], text: legenda };

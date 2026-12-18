@@ -5,10 +5,15 @@
 </a>
 
 <div class="corpo">
-  <a class="nome" [routerLink]="['/', t.id, 'mapa']">
-    <b>{{ t.numero }}</b>
-    <span>{{ t.nome }}</span>
-  </a>
+  <div class="cabeca">
+    <a class="nome" [routerLink]="['/', t.id, 'mapa']">
+      <b>{{ t.numero }}</b>
+      <span>{{ t.nome }}</span>
+    </a>
+
+    <button app-botao class="compartilhar" type="button" variante="primario" icone="compartilhar"
+            soIcone redondo [tamanhoIcone]="20" aria-label="Compartilhar" (click)="compartilhar.abrir(t)"></button>
+  </div>
 
   <div class="acoes">
     <a app-botao variante="maps" icone="pin" [href]="t.urlMaps" target="_blank" rel="noopener">Maps</a>
@@ -16,6 +21,3 @@
     <a app-botao icone="baixar-imagem" [href]="t.imagem" [attr.download]="t.nomeDoArquivo + '.png'" aria-label="Baixar imagem">Imagem</a>
   </div>
 </div>
-
-<button app-botao class="compartilhar" type="button" icone="compartilhar" soIcone
-        aria-label="Compartilhar" (click)="compartilhar.abrir(t)"></button>
