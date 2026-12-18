@@ -8,7 +8,7 @@ export type EstadoDoArquivo = 'preparando' | 'pronto' | 'erro';
  * Compartilhar o cartão de um território (imagem ou PDF).
  *
  * No celular usa a janela de compartilhamento do sistema com o arquivo anexado
- * (no Android: escolher WhatsApp e a conversa). A imagem vai com legenda: número, nome e link.
+ * (no Android: escolher WhatsApp e a conversa). Imagem e PDF vão com legenda: número, nome e link.
  * Onde não dá para compartilhar arquivo (computador), abre o WhatsApp com o texto e o link do arquivo.
  *
  * Os arquivos são baixados assim que o menu abre: o navegador só permite abrir o
@@ -44,14 +44,14 @@ export class CompartilharService {
     if (!t) return;
 
     const caminho = this.caminho(t, tipo);
-    const legenda = tipo === 'imagem' ? legendaDoTerritorio(t, document.baseURI) : undefined;
+    const legenda = legendaDoTerritorio(t, document.baseURI);
     const blob = this.arquivos.get(caminho);
 
     if (blob) {
       const arquivo = new File([blob], `${t.nomeDoArquivo}.${tipo === 'imagem' ? 'png' : 'pdf'}`, {
         type: tipo === 'imagem' ? 'image/png' : 'application/pdf',
       });
-      const dados: ShareData = legenda ? { files: [arquivo], text: legenda } : { files: [arquivo] };
+      const dados: ShareData = { files: [arquivo], text: legenda };
 
       if (navigator.canShare?.(dados)) {
         try {
@@ -67,7 +67,7 @@ export class CompartilharService {
 
     // Sem compartilhamento de arquivos (computador) ou arquivo indisponível: WhatsApp com texto e link do arquivo.
     const link = new URL(caminho, document.baseURI).href;
-    const texto = `${legendaDoTerritorio(t, document.baseURI)}\n${link}`;
+    const texto = `${legenda}\n${link}`;
     window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
     this.fechar();
   }
