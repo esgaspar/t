@@ -1,39 +1,57 @@
-<app-cabecalho fixo>
-  <div class="topo">
-    <h1>{{ config.titulo() }}</h1>
+@if (acesso.liberado()) {
+  <app-cabecalho fixo>
+    <div class="topo">
+      <h1>{{ config.titulo() }}</h1>
 
-    @if (config.mapaGeral(); as geral) {
-      <nav class="geral" aria-label="Todos os territórios">
-        <a app-botao variante="primario" icone="pin" [href]="geral.urlMaps" target="_blank" rel="noopener"
-           aria-label="Mapa com todos os territórios">Maps</a>
-        @if (geral.pdf) {
-          <a app-botao variante="contorno" icone="documento" [href]="geral.pdf" target="_blank" rel="noopener"
-             aria-label="Ver PDF com todos os territórios">Ver PDF</a>
-          <a app-botao variante="contorno" icone="baixar-pdf" soIcone [href]="geral.pdf"
-             [attr.download]="geral.nomeDoArquivo + '.pdf'" aria-label="Baixar PDF com todos os territórios"></a>
-        }
-      </nav>
-    }
-  </div>
+      @if (config.mapaGeral(); as geral) {
+        <nav class="geral" aria-label="Todos os territórios">
+          <a app-botao variante="primario" icone="pin" [href]="geral.urlMaps" target="_blank" rel="noopener"
+             aria-label="Mapa com todos os territórios">Maps</a>
+          @if (geral.pdf) {
+            <a app-botao variante="contorno" icone="documento" [href]="geral.pdf" target="_blank" rel="noopener"
+               aria-label="Ver PDF com todos os territórios">Ver PDF</a>
+            <a app-botao variante="contorno" icone="baixar-pdf" soIcone [href]="geral.pdf"
+               [attr.download]="geral.nomeDoArquivo + '.pdf'" aria-label="Baixar PDF com todos os territórios"></a>
+          }
+        </nav>
+      }
+    </div>
 
-  <app-campo-busca [(texto)]="config.busca" placeholder="Buscar número ou nome" />
-</app-cabecalho>
+    <app-campo-busca [(texto)]="config.busca" placeholder="Buscar número ou nome" />
+  </app-cabecalho>
 
-<main class="conteudo">
-  @if (config.carregando()) {
-    <app-mensagem>Carregando…</app-mensagem>
-  } @else if (config.erro()) {
-    <app-mensagem>Não foi possível carregar os territórios.</app-mensagem>
-  } @else {
-    @let lista = config.territoriosFiltrados();
-    @if (lista.length) {
-      <ul class="lista">
-        @for (t of lista; track t.id) {
-          <li app-item-territorio [territorio]="t"></li>
-        }
-      </ul>
+  <main class="conteudo">
+    @if (config.carregando()) {
+      <app-mensagem>Carregando…</app-mensagem>
+    } @else if (config.erro()) {
+      <app-mensagem>Não foi possível carregar os territórios.</app-mensagem>
     } @else {
-      <app-mensagem>Nenhum território encontrado.</app-mensagem>
+      @let lista = config.territoriosFiltrados();
+      @if (lista.length) {
+        <ul class="lista">
+          @for (t of lista; track t.id) {
+            <li app-item-territorio [territorio]="t"></li>
+          }
+        </ul>
+      } @else {
+        <app-mensagem>Nenhum território encontrado.</app-mensagem>
+      }
     }
+  </main>
+
+  @if (acesso.temSenha()) {
+    <footer class="rodape">
+      <button type="button" class="link" (click)="acesso.sair()">Sair</button>
+    </footer>
   }
-</main>
+} @else if (config.carregando()) {
+  <main class="conteudo">
+    <app-mensagem>Carregando…</app-mensagem>
+  </main>
+} @else if (config.erro()) {
+  <main class="conteudo">
+    <app-mensagem>Não foi possível carregar os territórios.</app-mensagem>
+  </main>
+} @else {
+  <app-entrada [titulo]="config.titulo()" />
+}

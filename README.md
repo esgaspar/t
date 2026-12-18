@@ -32,7 +32,7 @@ O mapa com todos os territórios e o PDF com todos os cartões ficam em `mapaGer
 
 | Endereço | O que é |
 |---|---|
-| `/t/` | lista com busca, mapa geral, PDF com todos e compartilhar em cada território |
+| `/t/` | lista com busca, mapa geral, PDF com todos e compartilhar em cada território (**pede senha**) |
 | `/t/<id>/` | **QR code**: vai direto ao Google Maps (HTML estático, sem carregar o app) |
 | `/t/<id>/mapa` | página do território (Maps, PDF, imagem, compartilhar) |
 | `/t/<id>/mapa.html` | endereço antigo, leva à página do território |
@@ -57,7 +57,7 @@ src/
       compartilhar.service.ts ← compartilhar imagem/PDF (WhatsApp etc.)
     componentes/          ← peças reutilizáveis (.ts + .html + .css)
       icone/  botao/  cabecalho/  campo-busca/
-      item-territorio/  previa-mapa/  zoom-mapa/  menu-compartilhar/  mensagem/
+      item-territorio/  previa-mapa/  zoom-mapa/  menu-compartilhar/  mensagem/  entrada/
     paginas/
       lista/  territorio/  nao-encontrado/
 scripts/
@@ -80,8 +80,19 @@ scripts/
 | `<app-zoom-mapa>` | mapa ampliado (um só, no `app.html`) |
 | `<app-menu-compartilhar>` | menu Imagem/PDF (um só, no `app.html`) |
 | `<app-mensagem>` | aviso centralizado |
+| `<app-entrada>` | tela de senha da lista |
 
 A identidade visual segue a do jw.org: fonte Noto Sans, azul `#4a6da7`, fundo `#f1f1f1`, cantos de 4 px.
+
+## Senha da lista
+
+- Só a lista `/t/` pede senha. Os links `/t/<id>/` e as páginas `/t/<id>/mapa` abrem sem senha.
+- A senha fica lembrada no aparelho até tocar em **Sair**, no fim da lista.
+- Para trocar: `npm run senha -- <nova senha>` e cole a linha gerada no lugar de `"senha"` em `public/territorios.json`.
+  Quem já tinha entrado precisará digitar a senha nova. Para tirar a senha, apague a linha `"senha"`.
+- O arquivo guarda só um código da senha, não a senha em si.
+- Atenção: é uma trava simples, feita no navegador. O repositório e os arquivos (PDFs, imagens,
+  `territorios.json`) continuam públicos para quem souber o endereço direto.
 
 ## Compartilhar
 

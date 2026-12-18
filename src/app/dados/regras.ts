@@ -7,6 +7,11 @@
 /** Formato do arquivo public/territorios.json. */
 export interface ConfigSite {
   titulo: string;
+  /**
+   * Opcional: senha da lista, guardada como código (hash). Gere com: npm run senha -- <senha>
+   * Sem este campo a lista fica aberta. Os links /t/<id>/ e as páginas dos territórios nunca pedem senha.
+   */
+  senha?: string;
   mapaGeral?: MapaGeralConfig;
   territorios: TerritorioConfig[];
 }
@@ -119,4 +124,11 @@ export function filtrarTerritorios(lista: Territorio[], termo: string): Territor
   if (!busca) return lista;
   if (/^\d+$/.test(busca)) return lista.filter((t) => t.numero.startsWith(busca));
   return lista.filter((t) => t.textoBusca.includes(busca));
+}
+
+/** Código (SHA-256) da senha, como fica em "senha" no territorios.json. */
+export async function codigoDaSenha(senha: string): Promise<string> {
+  const bytes = new TextEncoder().encode(`territorios:${senha.trim()}`);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }

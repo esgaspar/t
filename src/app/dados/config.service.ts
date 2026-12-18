@@ -12,6 +12,9 @@ export class ConfigService {
 
   readonly titulo = computed(() => this.arquivo.value()?.titulo ?? 'Territórios');
 
+  /** Código da senha da lista; null = sem senha; undefined = arquivo ainda não carregou. */
+  readonly senha = computed(() => (this.arquivo.hasValue() ? (this.arquivo.value().senha ?? null) : undefined));
+
   readonly mapaGeral = computed(() => {
     const config = this.arquivo.value()?.mapaGeral;
     return config ? prepararMapaGeral(config) : null;

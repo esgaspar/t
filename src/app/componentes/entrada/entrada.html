@@ -1,0 +1,17 @@
+<main class="conteudo">
+  <form class="caixa" (submit)="enviar($event)">
+    <h1>{{ titulo() }}</h1>
+    <p class="sub">Digite a senha para ver a lista.</p>
+
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" autocomplete="current-password" inputmode="numeric"
+           autofocus required [attr.aria-invalid]="errou()" [attr.aria-describedby]="errou() ? 'erro' : null"
+           (input)="errou.set(false)" />
+
+    @if (errou()) {
+      <p id="erro" class="erro" role="alert">Senha incorreta.</p>
+    }
+
+    <button app-botao type="submit" variante="primario" class="entrar" [disabled]="verificando()">Entrar</button>
+  </form>
+</main>
